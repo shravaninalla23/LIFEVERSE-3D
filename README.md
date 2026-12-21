@@ -2,9 +2,10 @@
 # 🌌 LIFEVERSE 3D
 ### Your Student Life. Your Digital Universe.
 
-LIFEVERSE 3D is a mobile-friendly student productivity platform designed to help students organize their academic life, develop skills, manage projects, and plan their careers in one place.
+LIFEVERSE 3D is a mobile-friendly student productivity platform designed to help students organize their academic life, develop new skills, manage projects, and plan their careers in one place.
 
 ## 🚀 Live Website
+
 https://shravaninalla23.github.io/LIFEVERSE-3D/
 
 ## ✨ Features
@@ -31,25 +32,48 @@ https://shravaninalla23.github.io/LIFEVERSE-3D/
 
 ## 📱 Platform
 
-Designed for mobile and desktop web browsers.
+Designed for Android mobile devices and desktop web browsers.
 
-## 🎯 Project Goal
+## 🎯 Project Objective
 
-To create a single digital space where students can manage their learning, track personal growth, organize projects, and prepare for their future careers.
+To build a digital platform where students can manage their learning, track their personal growth, organize projects, and prepare for their future careers.
 
 ## 🔮 Future Improvements
 
-- Secure student login
-- Cloud database integration
-- Real-time data synchronization
-- Advanced 3D graphics using Three.js
-- AI-powered personalized study recommendations
-- More career and learning tools
+- Secure Student Login
+- Cloud Database Integration
+- Real-time Data Synchronization
+- Advanced 3D Graphics using Three.js
+- AI-powered Personalized Study Recommendations
+- Advanced Career Development Tools
 
 ## 👩‍💻 Developer
 
-Created as a student portfolio project.
+**Shravani Nalla**
+
+B.Tech Computer Science Engineering Student  
+2nd Year Student  
+Aspiring Software Developer
+
+**GitHub Profile:**  
+https://github.com/shravaninalla23
+
+**Project Repository:**  
+https://github.com/shravaninalla23/LIFEVERSE-3D
+
+## 💡 What I Learned
+
+- Building responsive websites
+- HTML, CSS and JavaScript
+- JavaScript DOM Manipulation
+- Browser Local Storage
+- GitHub Repository Management
+- GitHub Pages Deployment
 
 ---
 
-**LIFEVERSE 3D — Learn. Build. Focus. Grow.**
+### 🌟 LIFEVERSE 3D
+
+**Learn. Build. Focus. Grow.**
+
+Made with ❤️ by Shravani Nalla.
