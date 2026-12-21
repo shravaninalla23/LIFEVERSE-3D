@@ -4,253 +4,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEVERSE 3D | Student Universe</title>
+<title>LIFEVERSE 3D - Student Universe</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#070718;color:white;min-height:100vh}
-#space{position:fixed;inset:0;z-index:0;opacity:.42;pointer-events:none}
+body{background:#070718;color:white;font-family:Arial,sans-serif;min-height:100vh}
+#space{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4}
 #space canvas{display:block}
-.app{position:relative;z-index:1;max-width:1200px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#d4b5ff}
-.logo span{color:#8d65ff}
-.tag{font-size:11px;color:#aaa;margin-top:5px;letter-spacing:1px}
-.status{border:1px solid #6545a0;padding:9px 13px;border-radius:30px;color:#c9aaff;font-size:12px}
-.hero{background:linear-gradient(120deg,#25134cdd,#11152ddd);border:1px solid #6545a0;border-radius:22px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(25px,5vw,38px);margin-bottom:9px}
-.hero p{color:#c1b8d8;font-size:14px;line-height:1.6}
-.hero .planet{position:absolute;right:30px;top:10px;font-size:85px;filter:drop-shadow(0 0 20px #a36aff);opacity:.8}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.stat,.panel,.module{background:#111126eF;border:1px solid #30264f;border-radius:16px;padding:17px}
-.stat strong{display:block;font-size:26px;color:#c5a0ff;margin-bottom:5px}
-.stat small{color:#aaa;font-size:12px}
-.section-title{font-size:19px;margin:24px 0 13px}
-.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.module{cursor:pointer;text-align:left;color:white;transition:.2s;min-height:120px}
-.module:hover{border-color:#a16bff;transform:translateY(-3px);background:#21183d}
-.module .emoji{font-size:29px;display:block;margin-bottom:12px}
-.module b{display:block;margin-bottom:6px}
-.module small{color:#aaa;line-height:1.5}
-.panel{margin-top:20px;min-height:210px}
-.panel h2{font-size:21px;color:#d5baff;margin-bottom:9px}
-.panel p{color:#aaa;font-size:13px;line-height:1.6}
-input{width:100%;padding:13px;margin:10px 0;background:#080817;border:1px solid #514174;border-radius:10px;color:white;font-size:14px}
-button{border:0;border-radius:10px;padding:11px 15px;background:#7744ca;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.app{position:relative;z-index:1;max-width:1100px;margin:auto;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#d5b5ff}
+.logo span{color:#9060ff}
+.tag{font-size:10px;color:#aaa;margin-top:5px;letter-spacing:1px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+button{border:0;border-radius:10px;padding:11px 15px;background:#7744ca;color:white;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
 button:hover{background:#9564ed}
-.secondary{background:#29203f;border:1px solid #61458c}
+.secondary{background:#28203e;border:1px solid #65458e}
+input,select{width:100%;padding:13px;margin:8px 0 13px;background:#09091b;border:1px solid #514174;border-radius:10px;color:white;font-size:14px}
+label{font-size:13px;color:#c8b8e8}
+.hero,.panel,.stat,.module{background:#111126ed;border:1px solid #392b59;border-radius:17px;padding:18px}
+.hero{background:linear-gradient(120deg,#28134ddd,#11152ddd);margin-bottom:17px}
+.hero h1{font-size:clamp(25px,5vw,38px);margin-bottom:9px}
+.hero p,.panel p{color:#bbb2d1;font-size:13px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.stat strong{display:block;font-size:25px;color:#c5a0ff;margin-bottom:5px}
+.stat small{color:#aaa}
+.section-title{font-size:19px;margin:23px 0 13px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.module{text-align:left;color:white;min-height:115px;cursor:pointer}
+.module .emoji{font-size:27px;display:block;margin-bottom:9px}
+.module b{display:block;margin-bottom:6px}
+.module small{color:#aaa;line-height:1.4}
+.panel{margin-top:18px;min-height:180px}
+.panel h2{font-size:21px;color:#d5baff;margin-bottom:10px}
 .item{padding:12px;background:#1a1730;border-radius:10px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .item button{margin:0;padding:7px 10px}
 .done{text-decoration:line-through;color:#888}
-.progress{height:9px;background:#302744;border-radius:20px;margin:10px 0;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#7445d2,#c18aff);width:0%}
+.progress{height:8px;background:#302744;border-radius:20px;margin:9px 0;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#7445d2,#c18aff)}
 .timer{font-size:48px;color:#d3b2ff;margin:15px 0}
+.profile-card{display:flex;align-items:center;gap:15px;margin:10px 0 18px}
+.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#8549db,#31205c);display:grid;place-items:center;font-size:30px}
+.profile-card h3{font-size:20px;color:#e0caff}
+.profile-card p{font-size:12px;color:#aaa}
 footer{text-align:center;color:#817899;font-size:11px;padding:25px}
 @media(max-width:650px){
- .app{padding:13px}
- .stats{gap:7px}
- .stat{padding:12px}
+ .app{padding:12px}
+ .modules{grid-template-columns:repeat(2,1fr);gap:8px}
+ .module{padding:12px;min-height:120px}
+ .stats{gap:6px}
+ .stat{padding:11px}
  .stat strong{font-size:21px}
- .modules{grid-template-columns:repeat(2,1fr);gap:9px}
- .module{padding:13px;min-height:125px}
- .hero{padding:19px}
- .hero .planet{right:12px;font-size:55px;top:15px}
 }
 </style>
 </head>
 <body>
 <div id="space"></div>
-
 <div class="app">
 <header>
  <div>
   <div class="logo">LIFE<span>VERSE</span> 3D</div>
   <div class="tag">YOUR STUDENT LIFE. YOUR DIGITAL UNIVERSE.</div>
  </div>
- <div class="status">● YOUR UNIVERSE ONLINE</div>
+ <div style="color:#c6a7ff;font-size:12px">● UNIVERSE ONLINE</div>
 </header>
 
-<section class="hero">
- <div class="planet">🌍</div>
- <h1>Welcome, Explorer!</h1>
- <p>Your digital student universe is ready.<br>
- Learn new skills, manage projects and build your future.</p>
-</section>
+<nav>
+ <button onclick="showHome()">🏠 Home</button>
+ <button class="secondary" onclick="openProfile()">👤 My Profile</button>
+ <button class="secondary" onclick="editProfile()">✏️ Edit Profile</button>
+</nav>
 
-<div class="stats">
- <div class="stat"><strong id="taskCount">0</strong><small>Study Tasks</small></div>
- <div class="stat"><strong id="projectCount">0</strong><small>Projects</small></div>
- <div class="stat"><strong id="doneCount">0</strong><small>Achievements</small></div>
-</div>
-
-<h2 class="section-title">Explore Your Universe ✨</h2>
-
-<div class="modules">
- <button class="module" onclick="openModule('study')">
-  <span class="emoji">📚</span><b>Study Planet</b>
-  <small>Organize your study tasks</small>
- </button>
- <button class="module" onclick="openModule('skills')">
-  <span class="emoji">🚀</span><b>Skill Galaxy</b>
-  <small>Track your learning progress</small>
- </button>
- <button class="module" onclick="openModule('projects')">
-  <span class="emoji">💻</span><b>Project Island</b>
-  <small>Manage your projects</small>
- </button>
- <button class="module" onclick="openModule('career')">
-  <span class="emoji">🎯</span><b>Career Station</b>
-  <small>Build your career roadmap</small>
- </button>
- <button class="module" onclick="openModule('focus')">
-  <span class="emoji">⏱️</span><b>Focus Zone</b>
-  <small>Concentrate with a study timer</small>
- </button>
- <button class="module" onclick="openModule('achievements')">
-  <span class="emoji">🏆</span><b>Achievement Space</b>
-  <small>See your completed work</small>
- </button>
-</div>
-
-<section class="panel" id="workspace">
- <h2>🌌 Your Dashboard</h2>
- <p>Select any planet above to start managing your student life.</p>
- <p style="margin-top:12px">Your progress is saved in this browser on this device.</p>
-</section>
+<main id="main"></main>
 
 <footer>LIFEVERSE 3D • EXPLORE. LEARN. CREATE. ACHIEVE.</footer>
 </div>
 
 <script>
-const getData=(key,defaultValue)=>{
- try{return JSON.parse(localStorage.getItem(key))||defaultValue}
- catch(e){return defaultValue}
+const read=(key,def)=>{
+ try{return JSON.parse(localStorage.getItem(key))??def}
+ catch(e){return def}
 };
-let tasks=getData("lv_tasks",[]);
-let projects=getData("lv_projects",[]);
-let skills=getData("lv_skills",[]);
-let career=getData("lv_career",[]);
-let focusSeconds=25*60;
-let timerInterval=null;
+let profile=read("lv_profile",null);
+let tasks=read("lv_tasks",[]);
+let projects=read("lv_projects",[]);
+let skills=read("lv_skills",[]);
+let goals=read("lv_career",[]);
+let seconds=1500,timer=null;
 
-function save(){
- localStorage.setItem("lv_tasks",JSON.stringify(tasks));
- localStorage.setItem("lv_projects",JSON.stringify(projects));
- localStorage.setItem("lv_skills",JSON.stringify(skills));
- localStorage.setItem("lv_career",JSON.stringify(career));
- updateStats();
+function save(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
 }
-function updateStats(){
- document.getElementById("taskCount").textContent=tasks.length;
- document.getElementById("projectCount").textContent=projects.length;
- document.getElementById("doneCount").textContent=
- tasks.filter(t=>t.done).length+career.filter(c=>c.done).length;
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function openModule(name){
- const box=document.getElementById("workspace");
- if(name==="study"){
- box.innerHTML=`
- <h2>📚 Study Planet</h2>
- <p>Add your study tasks and mark them complete.</p>
- <input id="taskInput" placeholder="Enter your study task">
- <button onclick="addTask()">+ Add Task</button>
- <div id="taskList"></div>`;
+function showHome(){
+ const main=document.getElementById("main");
+ const name=profile?.name||"Explorer";
+ main.innerHTML=`
+ <section class="hero">
+ <h1>Welcome, ${safe(name)}! 🌌</h1>
+ <p>Your digital student universe is ready. Learn new skills, manage projects and build your future.</p>
+ </section>
+ <div class="stats">
+ <div class="stat"><strong>${tasks.length}</strong><small>Study Tasks</small></div>
+ <div class="stat"><strong>${projects.length}</strong><small>Projects</small></div>
+ <div class="stat"><strong>${tasks.filter(t=>t.done).length+goals.filter(g=>g.done).length}</strong><small>Achievements</small></div>
+ </div>
+ <h2 class="section-title">Explore Your Universe ✨</h2>
+ <div class="modules">
+ <button class="module" onclick="openModule('study')"><span class="emoji">📚</span><b>Study Planet</b><small>Manage study tasks</small></button>
+ <button class="module" onclick="openModule('skills')"><span class="emoji">🚀</span><b>Skill Galaxy</b><small>Track your skills</small></button>
+ <button class="module" onclick="openModule('projects')"><span class="emoji">💻</span><b>Project Island</b><small>Manage projects</small></button>
+ <button class="module" onclick="openModule('career')"><span class="emoji">🎯</span><b>Career Station</b><small>Build career goals</small></button>
+ <button class="module" onclick="openModule('focus')"><span class="emoji">⏱️</span><b>Focus Zone</b><small>Use a study timer</small></button>
+ <button class="module" onclick="openModule('achievements')"><span class="emoji">🏆</span><b>Achievement Space</b><small>View your progress</small></button>
+ </div>
+ <section class="panel">
+ <h2>🌟 Your Student Universe</h2>
+ <p>Explore your modules and make progress every day.</p>
+ <button onclick="openProfile()">View My Profile</button>
+ </section>`;
+}
+
+function registerForm(){
+ document.getElementById("main").innerHTML=`
+ <section class="panel">
+ <h2>👤 Create Your Student Profile</h2>
+ <p>Enter your details to personalize your LIFEVERSE experience.</p>
+ <form onsubmit="saveProfile(event)">
+ <label>Full Name</label>
+ <input id="pname" required placeholder="Enter your name">
+ <label>Email Address</label>
+ <input id="pemail" type="email" required placeholder="Enter your email">
+ <label>College Name</label>
+ <input id="college" placeholder="Enter your college name">
+ <label>Branch</label>
+ <select id="branch">
+ <option value="Computer Science">Computer Science</option>
+ <option value="Information Technology">Information Technology</option>
+ <option value="AI & Machine Learning">AI & Machine Learning</option>
+ <option value="Other">Other</option>
+ </select>
+ <label>Current Year</label>
+ <select id="year">
+ <option>1st Year</option><option>2nd Year</option>
+ <option>3rd Year</option><option>4th Year</option>
+ </select>
+ <button type="submit">Save My Profile</button>
+ </form>
+ </section>`;
+ if(profile){
+ document.getElementById("pname").value=profile.name||"";
+ document.getElementById("pemail").value=profile.email||"";
+ document.getElementById("college").value=profile.college||"";
+ document.getElementById("branch").value=profile.branch||"Computer Science";
+ document.getElementById("year").value=profile.year||"2nd Year";
+ }
+}
+function saveProfile(e){
+ e.preventDefault();
+ profile={
+ name:document.getElementById("pname").value.trim(),
+ email:document.getElementById("pemail").value.trim(),
+ college:document.getElementById("college").value.trim(),
+ branch:document.getElementById("branch").value,
+ year:document.getElementById("year").value
+ };
+ save("lv_profile",profile);
+ showHome();
+}
+function openProfile(){
+ if(!profile){registerForm();return}
+ document.getElementById("main").innerHTML=`
+ <section class="panel">
+ <h2>👤 My Student Profile</h2>
+ <div class="profile-card">
+ <div class="avatar">👩‍🎓</div>
+ <div><h3>${safe(profile.name)}</h3><p>${safe(profile.email)}</p></div>
+ </div>
+ <p><b>College:</b> ${safe(profile.college||"Not added")}</p>
+ <p><b>Branch:</b> ${safe(profile.branch)}</p>
+ <p><b>Year:</b> ${safe(profile.year)}</p>
+ <button onclick="editProfile()">Edit Profile</button>
+ </section>`;
+}
+function editProfile(){registerForm()}
+
+function openModule(n){
+ const main=document.getElementById("main");
+ if(n==="study"){
+ main.innerHTML=`<section class="panel"><h2>📚 Study Planet</h2><p>Add and complete your study tasks.</p><input id="taskInput" placeholder="Enter study task"><button onclick="addTask()">+ Add Task</button><div id="taskList"></div></section>`;
  renderTasks();
  }
- if(name==="skills"){
- box.innerHTML=`
- <h2>🚀 Skill Galaxy</h2>
- <p>Add a skill and update your learning progress.</p>
- <input id="skillInput" placeholder="Example: Python, Java, Web Development">
- <button onclick="addSkill()">+ Add Skill</button>
- <div id="skillList"></div>`;
+ if(n==="skills"){
+ main.innerHTML=`<section class="panel"><h2>🚀 Skill Galaxy</h2><p>Track your learning progress.</p><input id="skillInput" placeholder="Example: Python"><button onclick="addSkill()">+ Add Skill</button><div id="skillList"></div></section>`;
  renderSkills();
  }
- if(name==="projects"){
- box.innerHTML=`
- <h2>💻 Project Island</h2>
- <p>Keep your portfolio projects organized.</p>
- <input id="projectInput" placeholder="Enter project name">
- <input id="projectLink" placeholder="GitHub or project link (optional)">
- <button onclick="addProject()">+ Add Project</button>
- <div id="projectList"></div>`;
+ if(n==="projects"){
+ main.innerHTML=`<section class="panel"><h2>💻 Project Island</h2><p>Save your project names and links.</p><input id="projectInput" placeholder="Project name"><input id="projectLink" placeholder="GitHub URL (optional)"><button onclick="addProject()">+ Add Project</button><div id="projectList"></div></section>`;
  renderProjects();
  }
- if(name==="career"){
- box.innerHTML=`
- <h2>🎯 Career Station</h2>
- <p>Create your personal career roadmap.</p>
- <input id="careerInput" placeholder="Example: Complete DSA basics">
- <button onclick="addCareer()">+ Add Goal</button>
- <div id="careerList"></div>`;
- renderCareer();
+ if(n==="career"){
+ main.innerHTML=`<section class="panel"><h2>🎯 Career Station</h2><p>Create your career roadmap goals.</p><input id="goalInput" placeholder="Example: Learn DSA"><button onclick="addGoal()">+ Add Goal</button><div id="goalList"></div></section>`;
+ renderGoals();
  }
- if(name==="focus"){
- box.innerHTML=`
- <h2>⏱️ Focus Zone</h2>
- <p>Use a 25-minute focus session. Keep studying!</p>
- <div class="timer" id="timerDisplay">25:00</div>
- <button onclick="startTimer()">Start</button>
- <button class="secondary" onclick="pauseTimer()">Pause</button>
- <button class="secondary" onclick="resetTimer()">Reset</button>
- <p id="timerMessage">Ready when you are.</p>`;
+ if(n==="focus"){
+ main.innerHTML=`<section class="panel"><h2>⏱️ Focus Zone</h2><p>Concentrate on one task for 25 minutes.</p><div class="timer" id="timerDisplay">25:00</div><button onclick="startTimer()">Start</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button><p id="timerMessage">Ready when you are.</p></section>`;
  showTimer();
  }
- if(name==="achievements"){
- box.innerHTML=`
- <h2>🏆 Achievement Space</h2>
- <p>Your completed work and learning journey.</p>
- <div class="stat" style="margin-top:15px">
- <strong>${tasks.filter(t=>t.done).length+career.filter(c=>c.done).length}</strong>
- <small>Completed tasks and goals</small>
- </div>
- <div class="stat" style="margin-top:10px">
- <strong>${projects.length}</strong><small>Projects added</small>
- </div>
- <div class="stat" style="margin-top:10px">
- <strong>${skills.length}</strong><small>Skills tracked</small>
- </div>`;
+ if(n==="achievements"){
+ main.innerHTML=`<section class="panel"><h2>🏆 Achievement Space</h2><p>Completed study tasks: ${tasks.filter(t=>t.done).length}</p><p>Completed career goals: ${goals.filter(g=>g.done).length}</p><p>Projects added: ${projects.length}</p><p>Skills tracked: ${skills.length}</p></section>`;
  }
 }
 function addTask(){
- const el=document.getElementById("taskInput");
- if(!el.value.trim())return;
- tasks.push({name:el.value.trim(),done:false});
- save();renderTasks();el.value="";
+ const e=document.getElementById("taskInput");
+ if(!e.value.trim())return;
+ tasks.push({name:e.value.trim(),done:false});
+ save("lv_tasks",tasks);renderTasks();
 }
 function renderTasks(){
- const list=document.getElementById("taskList");
- if(!list)return;
- list.innerHTML=tasks.map((t,i)=>`
- <div class="item">
- <span class="${t.done?'done':''}">${escapeHTML(t.name)}</span>
- <span>
- <button onclick="toggleTask(${i})">${t.done?'Undo':'Done'}</button>
- <button class="secondary" onclick="deleteTask(${i})">×</button>
- </span></div>`).join("")||"<p style='margin-top:15px'>No study tasks added yet.</p>";
+ const el=document.getElementById("taskList");
+ el.innerHTML=tasks.map((t,i)=>`<div class="item"><span class="${t.done?'done':''}">${safe(t.name)}</span><span><button onclick="toggleTask(${i})">${t.done?'Undo':'Done'}</button><button class="secondary" onclick="removeTask(${i})">×</button></span></div>`).join("")||"<p>No tasks yet.</p>";
 }
-function toggleTask(i){tasks[i].done=!tasks[i].done;save();renderTasks()}
-function deleteTask(i){tasks.splice(i,1);save();renderTasks()}
+function toggleTask(i){tasks[i].done=!tasks[i].done;save("lv_tasks",tasks);renderTasks()}
+function removeTask(i){tasks.splice(i,1);save("lv_tasks",tasks);renderTasks()}
 function addSkill(){
- const el=document.getElementById("skillInput");
- if(!el.value.trim())return;
- skills.push({name:el.value.trim(),progress:0});
- save();renderSkills();el.value="";
+ const e=document.getElementById("skillInput");
+ if(!e.value.trim())return;
+ skills.push({name:e.value.trim(),progress:0});
+ save("lv_skills",skills);renderSkills();e.value="";
 }
 function renderSkills(){
- const list=document.getElementById("skillList");
- if(!list)return;
- list.innerHTML=skills.map((s,i)=>`
- <div class="item" style="display:block">
- <b>${escapeHTML(s.name)}</b>
- <div class="progress"><div style="width:${s.progress}%"></div></div>
- <small>${s.progress}% completed</small><br>
- <button onclick="changeSkill(${i},10)">+10%</button>
- <button class="secondary" onclick="deleteSkill(${i})">Remove</button>
- </div>`).join("")||"<p style='margin-top:15px'>No skills added yet.</p>";
+ document.getElementById("skillList").innerHTML=skills.map((s,i)=>`<div class="item" style="display:block"><b>${safe(s.name)}</b><div class="progress"><div style="width:${s.progress}%"></div></div><small>${s.progress}% completed</small><br><button onclick="changeSkill(${i})">+10%</button><button class="secondary" onclick="removeSkill(${i})">Remove</button></div>`).join("")||"<p>No skills added yet.</p>";
 }
-function changeSkill(i,n){skills[i].progress=Math.min(100,skills[i].progress+n);save();renderSkills()}
-function deleteSkill(i){skills.splice(i,1);save();renderSkills()}
+function changeSkill(i){skills[i].progress=Math.min(100,skills[i].progress+10);save("lv_skills",skills);renderSkills()}
+function removeSkill(i){skills.splice(i,1);save("lv_skills",skills);renderSkills()}
 function addProject(){
  const name=document.getElementById("projectInput");
  const link=document.getElementById("projectLink");
@@ -258,81 +249,57 @@ function addProject(){
  let url=link.value.trim();
  if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
  projects.push({name:name.value.trim(),link:url});
- save();renderProjects();
+ save("lv_projects",projects);renderProjects();
 }
 function renderProjects(){
- const list=document.getElementById("projectList");
- if(!list)return;
- list.innerHTML=projects.map((p,i)=>`
- <div class="item">
- <span><b>${escapeHTML(p.name)}</b>
- ${p.link?`<br><a style="color:#c8a5ff" href="${escapeHTML(p.link)}" target="_blank" rel="noopener">Open Project ↗</a>`:""}
- </span>
- <button class="secondary" onclick="deleteProject(${i})">Remove</button>
- </div>`).join("")||"<p style='margin-top:15px'>No projects added yet.</p>";
+ document.getElementById("projectList").innerHTML=projects.map((p,i)=>`<div class="item"><span><b>${safe(p.name)}</b>${p.link?`<br><a style="color:#c8a5ff" href="${safe(p.link)}" target="_blank" rel="noopener">Open Project ↗</a>`:""}</span><button class="secondary" onclick="removeProject(${i})">Remove</button></div>`).join("")||"<p>No projects added yet.</p>";
 }
-function deleteProject(i){projects.splice(i,1);save();renderProjects()}
-function addCareer(){
- const el=document.getElementById("careerInput");
- if(!el.value.trim())return;
- career.push({name:el.value.trim(),done:false});
- save();renderCareer();el.value="";
+function removeProject(i){projects.splice(i,1);save("lv_projects",projects);renderProjects()}
+function addGoal(){
+ const e=document.getElementById("goalInput");
+ if(!e.value.trim())return;
+ goals.push({name:e.value.trim(),done:false});
+ save("lv_career",goals);renderGoals();
 }
-function renderCareer(){
- const list=document.getElementById("careerList");
- if(!list)return;
- list.innerHTML=career.map((c,i)=>`
- <div class="item">
- <span class="${c.done?'done':''}">${escapeHTML(c.name)}</span>
- <span>
- <button onclick="toggleCareer(${i})">${c.done?'Undo':'Done'}</button>
- <button class="secondary" onclick="deleteCareer(${i})">×</button>
- </span></div>`).join("")||"<p style='margin-top:15px'>No career goals added yet.</p>";
+function renderGoals(){
+ document.getElementById("goalList").innerHTML=goals.map((g,i)=>`<div class="item"><span class="${g.done?'done':''}">${safe(g.name)}</span><span><button onclick="toggleGoal(${i})">${g.done?'Undo':'Done'}</button><button class="secondary" onclick="removeGoal(${i})">×</button></span></div>`).join("")||"<p>No goals yet.</p>";
 }
-function toggleCareer(i){career[i].done=!career[i].done;save();renderCareer()}
-function deleteCareer(i){career.splice(i,1);save();renderCareer()}
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
+function toggleGoal(i){goals[i].done=!goals[i].done;save("lv_career",goals);renderGoals()}
+function removeGoal(i){goals.splice(i,1);save("lv_career",goals);renderGoals()}
+
 function showTimer(){
+ const m=Math.floor(seconds/60),s=seconds%60;
  const el=document.getElementById("timerDisplay");
- if(!el)return;
- const m=Math.floor(focusSeconds/60);
- const s=focusSeconds%60;
- el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ if(el)el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 function startTimer(){
- if(timerInterval)return;
- document.getElementById("timerMessage").textContent="Focus session running. Keep going!";
- timerInterval=setInterval(()=>{
- focusSeconds--;
- showTimer();
- if(focusSeconds<=0){
+ if(timer)return;
+ document.getElementById("timerMessage").textContent="Focus session running!";
+ timer=setInterval(()=>{
+ seconds--;showTimer();
+ if(seconds<=0){
  pauseTimer();
- document.getElementById("timerMessage").textContent="🎉 Focus session complete!";
- alert("Great work! Your focus session is complete.");
+ document.getElementById("timerMessage").textContent="🎉 Session complete!";
+ alert("Great work! Focus session complete.");
  }
  },1000);
 }
 function pauseTimer(){
- clearInterval(timerInterval);timerInterval=null;
- const msg=document.getElementById("timerMessage");
- if(msg)msg.textContent="Timer paused.";
+ clearInterval(timer);timer=null;
+ const el=document.getElementById("timerMessage");
+ if(el)el.textContent="Timer paused.";
 }
 function resetTimer(){
- pauseTimer();focusSeconds=25*60;showTimer();
- const msg=document.getElementById("timerMessage");
- if(msg)msg.textContent="Timer reset. Ready when you are.";
+ pauseTimer();seconds=1500;showTimer();
+ const el=document.getElementById("timerMessage");
+ if(el)el.textContent="Timer reset.";
 }
-updateStats();
 
-// 3D space background
+// Corrected 3D background
 try{
  const scene=new THREE.Scene();
  const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
- camera.position.z=7;
+ camera.position.z=8;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
  renderer.setSize(innerWidth,innerHeight);
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -341,21 +308,21 @@ try{
  new THREE.SphereGeometry(2,48,48),
  new THREE.MeshStandardMaterial({color:0x6939bb,roughness:.5,metalness:.3})
  );
- planet.position.set(3,-2,-3);
+ planet.position.set(4,-2,-3);
  scene.add(planet);
  const ring=new THREE.Mesh(
- new THREE.TorusGeometry(2.6,.025,12,100),
+ new THREE.TorusGeometry(2.6,.03,12,100),
  new THREE.MeshBasicMaterial({color:0xa86bff})
  );
  ring.position.copy(planet.position);
  ring.rotation.x=1.1;
  scene.add(ring);
- scene.add(new THREE.PointLight(0xffffff,2).position.set(4,5,5));
+ const light=new THREE.PointLight(0xffffff,2);
+ light.position.set(4,5,5);
+ scene.add(light);
  scene.add(new THREE.AmbientLight(0x8888ff,1));
  const positions=[];
- for(let i=0;i<900;i++)positions.push(
- (Math.random()-.5)*100,(Math.random()-.5)*100,(Math.random()-.5)*100
- );
+ for(let i=0;i<900;i++)positions.push((Math.random()-.5)*100,(Math.random()-.5)*100,(Math.random()-.5)*100);
  const geo=new THREE.BufferGeometry();
  geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
  const stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:.07}));
@@ -374,6 +341,8 @@ try{
  renderer.setSize(innerWidth,innerHeight);
  });
 }catch(e){console.log("3D background unavailable",e)}
+
+if(profile)showHome();else registerForm();
 </script>
 </body>
 </html>
