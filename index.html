@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFEVERSE 3D | Your Digital Universe</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#070716;color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden
+}
+#space{
+ position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at 75% 40%,#30205e,#101027 45%,#070716 85%)
+}
+nav{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:24px 7%;
+ border-bottom:1px solid #ffffff18
+}
+.logo{font-size:22px;font-weight:bold;letter-spacing:3px}
+.logo span{color:#a78bfa}
+nav small{color:#b9a8ed;letter-spacing:2px}
+.hero{
+ min-height:78vh;display:flex;align-items:center;
+ justify-content:space-between;padding:50px 9%;
+ gap:20px
+}
+.content{max-width:550px;z-index:2}
+.tag{color:#b9a1ff;letter-spacing:4px;font-size:11px}
+h1{font-size:clamp(45px,8vw,82px);line-height:1.05;margin:22px 0}
+h1 span{color:#a78bfa}
+.desc{color:#c4c2df;line-height:1.8;font-size:15px}
+button{
+ margin-top:30px;padding:16px 25px;
+ border:1px solid #c7a8ff;border-radius:8px;
+ background:linear-gradient(100deg,#7545db,#a35be9);
+ color:white;font-weight:bold;letter-spacing:1px;
+ cursor:pointer
+}
+.planet{
+ width:260px;height:260px;flex-shrink:0;
+ border-radius:50%;
+ background:radial-gradient(circle at 30% 25%,#e9d5ff,#a78bfa 20%,#6231b9 48%,#100b38 78%);
+ box-shadow:0 0 50px #9160ff88,0 0 110px #673ab755;
+ position:relative;animation:float 5s ease-in-out infinite
+}
+.planet:after{
+ content:"";position:absolute;inset:-35px -55px;
+ border:2px solid #bda3ff88;border-radius:50%;
+ transform:rotate(-25deg)
+}
+@keyframes float{
+ 50%{transform:translateY(-18px) rotate(8deg)}
+}
+.features{
+ padding:35px 7% 65px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+ padding:25px;border:1px solid #ffffff20;
+ background:#17152eaa;border-radius:15px;
+ transition:.3s
+}
+.card:hover{transform:translateY(-7px);border-color:#a78bfa}
+.card h3{color:#c4b5fd;margin-bottom:12px}
+.card p{color:#aaa7c8;font-size:13px;line-height:1.6}
+footer{
+ text-align:center;padding:25px;color:#8883b4;
+ letter-spacing:3px;font-size:10px
+}
+#message{margin-top:15px;color:#c4b5fd}
+@media(max-width:700px){
+ nav{padding:20px 5%}
+ nav small{font-size:8px}
+ .hero{flex-direction:column-reverse;text-align:center;padding:55px 7% 35px}
+ .planet{width:155px;height:155px;margin:10px auto 25px}
+ .planet:after{inset:-22px -35px}
+ h1{font-size:48px}
+ .features{grid-template-columns:1fr;padding:20px 7% 50px}
+}
+</style>
+</head>
+
+<body>
+<div id="space"></div>
+
+<nav>
+ <div class="logo">LIFE<span>VERSE</span> 3D</div>
+ <small>STUDENT UNIVERSE</small>
+</nav>
+
+<section class="hero">
+ <div class="content">
+  <div class="tag">YOUR DIGITAL FUTURE STARTS HERE</div>
+  <h1>ENTER YOUR<br><span>UNIVERSE.</span></h1>
+  <p class="desc">
+   One universe. Endless possibilities.<br>
+   Explore your studies, build skills, create projects
+   and shape your future.
+  </p>
+  <button onclick="explore()">EXPLORE UNIVERSE ↗</button>
+  <p id="message"></p>
+ </div>
+ <div class="planet"></div>
+</section>
+
+<section class="features">
+ <div class="card">
+  <h3>🌌 Study Planet</h3>
+  <p>Organize subjects, study sessions and academic goals.</p>
+ </div>
+ <div class="card">
+  <h3>✨ Skill Galaxy</h3>
+  <p>Track your technical skills and learning milestones.</p>
+ </div>
+ <div class="card">
+  <h3>🚀 Project Island</h3>
+  <p>Showcase projects and build your developer portfolio.</p>
+ </div>
+ <div class="card">
+  <h3>🎯 Career Station</h3>
+  <p>Plan your career and prepare for opportunities.</p>
+ </div>
+ <div class="card">
+  <h3>⏳ Focus Zone</h3>
+  <p>Build better study habits with focus sessions.</p>
+ </div>
+ <div class="card">
+  <h3>🏆 Achievement Space</h3>
+  <p>Celebrate milestones and track your progress.</p>
+ </div>
+</section>
+
+<footer>LEARN • CREATE • EVOLVE</footer>
+
+<script>
+function explore(){
+ document.getElementById("message").innerText=
+ "Welcome Explorer! Your journey begins now.";
+}
+</script>
+</body>
+</html>
