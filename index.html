@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEVERSE 3D | Student Universe</title>
+<title>LIFEVERSE 3D</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:15px;background:#080b1b;color:white;font-family:Arial,sans-serif}
@@ -26,6 +26,9 @@ button:hover{background:#a78bfa;color:#17112e}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:#11152d;padding:15px;border-radius:12px;text-align:center}
 .stat strong{display:block;font-size:25px;color:#c4b5fd}
+.timer{text-align:center;padding:20px}
+#clock{font-size:clamp(55px,15vw,85px);font-weight:bold;color:#c4b5fd;margin:20px 0}
+#timerMode{color:#67e8f9;font-size:20px}
 @media(max-width:550px){.stats{grid-template-columns:1fr 1fr}header h1{font-size:27px}}
 </style>
 </head>
@@ -40,6 +43,7 @@ button:hover{background:#a78bfa;color:#17112e}
 <a href="#skills">💫 Skills</a>
 <a href="#career">🚀 Career</a>
 <a href="#projects">🏝️ Projects</a>
+<a href="#focus">⏱️ Focus</a>
 </nav>
 
 <section class="card">
@@ -65,9 +69,7 @@ button:hover{background:#a78bfa;color:#17112e}
 <section class="card" id="skills">
 <h2>💫 Skill Galaxy</h2>
 <input id="skillName" placeholder="Enter skill name">
-<select id="skillCategory">
-<option>Programming</option><option>Web Development</option><option>Database</option><option>Communication</option><option>Design</option><option>Other</option>
-</select>
+<select id="skillCategory"><option>Programming</option><option>Web Development</option><option>Database</option><option>Communication</option><option>Design</option><option>Other</option></select>
 <select id="skillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
 <input id="skillProgress" type="number" min="0" max="100" placeholder="Progress %">
 <button onclick="addSkill()">+ Add My Skill</button>
@@ -76,12 +78,8 @@ button:hover{background:#a78bfa;color:#17112e}
 
 <section class="card" id="career">
 <h2>🚀 Career Station</h2>
-<p class="small">Set your career goal and track your journey.</p>
 <input id="careerGoal" placeholder="Your Career Goal">
-<select id="careerJob">
-<option value="">Select Target Job</option>
-<option>Software Developer</option><option>Web Developer</option><option>Python Developer</option><option>Data Analyst</option><option>AI / ML Engineer</option><option>Cyber Security Analyst</option><option>Other</option>
-</select>
+<select id="careerJob"><option value="">Select Target Job</option><option>Software Developer</option><option>Web Developer</option><option>Python Developer</option><option>Data Analyst</option><option>AI / ML Engineer</option><option>Cyber Security Analyst</option><option>Other</option></select>
 <input id="careerCompany" placeholder="Dream Company (optional)">
 <input id="careerSkills" placeholder="Required Skills">
 <input id="careerDeadline" type="date">
@@ -93,17 +91,30 @@ button:hover{background:#a78bfa;color:#17112e}
 
 <section class="card" id="projects">
 <h2>🏝️ Project Island</h2>
-<p class="small">Showcase and manage all your development projects.</p>
 <input id="projectName" placeholder="Project Name">
 <textarea id="projectDescription" placeholder="Project Description"></textarea>
-<input id="projectTech" placeholder="Technologies Used (e.g. Python, HTML, CSS)">
+<input id="projectTech" placeholder="Technologies Used">
 <input id="projectGithub" type="url" placeholder="GitHub Repository URL (https://...)">
 <input id="projectLive" type="url" placeholder="Live Website URL (optional)">
-<select id="projectStatus">
-<option>Planning</option><option>In Progress</option><option>Completed</option>
-</select>
+<select id="projectStatus"><option>Planning</option><option>In Progress</option><option>Completed</option></select>
 <button onclick="addProject()">+ Add Project</button>
 <div id="projectList"></div>
+</section>
+
+<section class="card" id="focus">
+<h2>⏱️ Focus Zone</h2>
+<p class="small">Stay focused. Make every minute count.</p>
+<div class="timer">
+<div id="timerMode">📚 Study Session</div>
+<div id="clock">25:00</div>
+<p>Completed Focus Sessions: <strong id="sessionCount">0</strong></p>
+<button onclick="startTimer()">▶ Start</button>
+<button onclick="pauseTimer()">⏸ Pause</button>
+<button onclick="resetTimer()">↻ Reset</button>
+<button onclick="setMode('study')">📚 Study 25 Min</button>
+<button onclick="setMode('break')">☕ Break 5 Min</button>
+<p id="timerMessage" class="small">Ready for your next focus session?</p>
+</div>
 </section>
 
 <footer style="text-align:center;color:#aaa;padding:20px">Your future starts with today's effort. 🌟</footer>
@@ -181,17 +192,16 @@ let edit=document.createElement("button");edit.textContent="Edit Goal";edit.oncl
 let del=document.createElement("button");del.textContent="Delete Goal";del.onclick=()=>{if(confirm("Delete career goal?")){career=null;localStorage.removeItem("lifeverse_career_station");renderCareer()}};
 d.append(h,p,s,date,progress,bar,edit,del);careerDisplay.appendChild(d);
 }
-
+function validUrl(value){try{let u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
+function saveProjects(){localStorage.setItem("lifeverse_project_island",JSON.stringify(projects))}
 function addProject(){
 let name=projectName.value.trim(),description=projectDescription.value.trim(),tech=projectTech.value.trim(),github=projectGithub.value.trim(),live=projectLive.value.trim();
 if(!name||!description||!tech||!github){alert("Enter project name, description, technology and GitHub link.");return}
-if(!validUrl(github)|| (live&&!validUrl(live))){alert("Please enter valid URLs beginning with https:// or http://");return}
+if(!validUrl(github)||(live&&!validUrl(live))){alert("Enter valid web links.");return}
 projects.push({name,description,tech,github,live,status:projectStatus.value});
 saveProjects();renderProjects();
 projectName.value="";projectDescription.value="";projectTech.value="";projectGithub.value="";projectLive.value="";
 }
-function validUrl(value){try{let u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
-function saveProjects(){localStorage.setItem("lifeverse_project_island",JSON.stringify(projects))}
 function renderProjects(){
 projectList.innerHTML="";
 projects.forEach((p,i)=>{
@@ -204,23 +214,66 @@ let gh=document.createElement("p");let ga=document.createElement("a");ga.href=p.
 d.append(h,desc,tech,status,gh);
 if(p.live){let lp=document.createElement("p");let a=document.createElement("a");a.href=p.live;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open Live Website";lp.appendChild(a);d.appendChild(lp)}
 let edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editProject(i);
-let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{if(confirm("Delete this project?")){projects.splice(i,1);saveProjects();renderProjects()}};
+let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{if(confirm("Delete project?")){projects.splice(i,1);saveProjects();renderProjects()}};
 d.append(edit,del);projectList.appendChild(d);
 });
 }
 function editProject(i){
-let p=projects[i];
-let name=prompt("Project Name:",p.name);if(name===null)return;
-let description=prompt("Project Description:",p.description);if(description===null)return;
+let p=projects[i],name=prompt("Project Name:",p.name);if(name===null)return;
+let description=prompt("Description:",p.description);if(description===null)return;
 let tech=prompt("Technologies:",p.tech);if(tech===null)return;
 let github=prompt("GitHub URL:",p.github);if(github===null)return;
-let live=prompt("Live Website URL (optional):",p.live);if(live===null)return;
+let live=prompt("Live URL:",p.live);if(live===null)return;
 let status=prompt("Status: Planning, In Progress, Completed",p.status);if(status===null)return;
-if(!name.trim()||!description.trim()||!tech.trim()||!validUrl(github.trim())||(live.trim()&&!validUrl(live.trim()))||!["Planning","In Progress","Completed"].includes(status.trim())){alert("Invalid details. Please try Edit again.");return}
+if(!name.trim()||!description.trim()||!tech.trim()||!validUrl(github.trim())||(live.trim()&&!validUrl(live.trim()))||!["Planning","In Progress","Completed"].includes(status.trim())){alert("Invalid details.");return}
 projects[i]={name:name.trim(),description:description.trim(),tech:tech.trim(),github:github.trim(),live:live.trim(),status:status.trim()};
 saveProjects();renderProjects();
 }
-renderTasks();renderSkills();renderCareer();renderProjects();
+
+/* Focus Zone Timer */
+let timerMode="study",remaining=25*60,interval=null;
+let sessions=Number(localStorage.getItem("lifeverse_focus_sessions")||0);
+function updateClock(){
+let min=Math.floor(remaining/60),sec=remaining%60;
+clock.textContent=String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+sessionCount.textContent=sessions;
+}
+function setMode(mode){
+pauseTimer();timerMode=mode;remaining=mode==="study"?25*60:5*60;
+timerModeLabel();
+timerMessage.textContent=mode==="study"?"Ready for a focused study session!":"Take a relaxing break.";
+updateClock();
+}
+function timerModeLabel(){timerModeElement.textContent=timerMode==="study"?"📚 Study Session":"☕ Break Time"}
+function startTimer(){
+if(interval!==null)return;
+timerMessage.textContent="Stay focused. You can do it! 💜";
+interval=setInterval(()=>{
+remaining--;updateClock();
+if(remaining<=0){
+clearInterval(interval);interval=null;
+if(timerMode==="study"){
+sessions++;localStorage.setItem("lifeverse_focus_sessions",String(sessions));
+timerMessage.textContent="🎉 Focus session completed! Take a break.";
+setMode("break");
+}else{
+timerMessage.textContent="Break completed! Ready to study?";
+setMode("study");
+}
+}
+},1000);
+}
+function pauseTimer(){
+if(interval!==null){clearInterval(interval);interval=null;}
+timerMessage.textContent="Timer paused.";
+}
+function resetTimer(){
+pauseTimer();remaining=timerMode==="study"?25*60:5*60;
+timerMessage.textContent="Timer reset. Ready when you are.";
+updateClock();
+}
+const timerModeElement=document.getElementById("timerMode");
+renderTasks();renderSkills();renderCareer();renderProjects();updateClock();timerModeLabel();
 </script>
 </body>
 </html>
