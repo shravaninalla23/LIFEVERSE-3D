@@ -2,143 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIFEVERSE 3D | Student Universe</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#080b1c;color:white}
-header{padding:22px 6%;background:#111731;border-bottom:1px solid #38416b}
-header h1{color:#bba5ff;font-size:27px}
-header p{color:#aab5d6;margin-top:7px}
-main{max-width:1100px;margin:auto;padding:22px 15px}
-.hero{text-align:center;padding:35px 10px}
-.hero h2{font-size:30px;color:#c4b5fd}
-.hero p{color:#aab5d6;margin-top:12px;line-height:1.6}
-.tag{display:inline-block;background:#282044;color:#c4b5fd;padding:8px 15px;border-radius:30px;margin-bottom:15px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.card,.panel{background:#141b37;border:1px solid #303c69;border-radius:17px;padding:18px}
-.card{text-align:center}
-.card strong{display:block;color:#bba5ff;font-size:28px;margin-bottom:8px}
-.card span{font-size:12px;color:#aab5d6}
-.panel{margin-bottom:18px}
-.panel h3{color:#c4b5fd;margin-bottom:15px}
-input,select{width:100%;padding:13px;margin:5px 0 12px;background:#0b122b;border:1px solid #3c4776;color:white;border-radius:9px}
-button{background:#8065ed;border:0;border-radius:9px;color:white;padding:13px 16px;font-weight:bold;cursor:pointer}
-.primary{width:100%}
-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-form button{grid-column:1/-1}
-.progress{height:12px;background:#303958;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#8065ed,#36d6c1);transition:.3s}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters button{background:#283252;padding:9px 13px}
-.filters button.active{background:#8065ed}
-.task{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0c1430;border:1px solid #303c69;border-radius:12px;padding:13px;margin-top:10px}
-.task-info{min-width:0;overflow-wrap:anywhere}
-.task-info strong{display:block}
-.meta{font-size:12px;color:#aab5d6;margin-top:7px;line-height:1.5}
-.done strong{text-decoration:line-through;color:#8490b3}
-.actions{display:flex;gap:6px;flex-shrink:0}
-.actions button{padding:9px 11px}
-.delete{background:#9d405c}
-.empty{text-align:center;color:#9ba7c9;padding:20px}
-.skill{background:#0b1430;border:1px solid #303c69;border-radius:12px;padding:15px;margin-top:10px}
-.skill-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.skill-top strong{overflow-wrap:anywhere}
-.skill-top span{color:#36d6c1;font-weight:bold}
-.skill-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.skill-actions button{padding:8px 11px}
-.schedule-item{padding:15px;background:#0b1430;border:1px solid #303c69;border-radius:12px;margin-top:10px}
-.schedule-time{color:#36d6c1;font-size:13px;margin-top:7px}
-.note{font-size:12px;color:#98a6cc;line-height:1.6;margin-top:12px}
-footer{text-align:center;padding:25px;color:#8792b5;font-size:12px}
-@media(max-width:550px){
-header h1{font-size:23px}
-.hero h2{font-size:25px}
-.grid{gap:7px}
-.card{padding:12px 5px}
-.card strong{font-size:23px}
-form{grid-template-columns:1fr}
-form button{grid-column:auto}
-.task{align-items:flex-start}
-.actions{flex-direction:column}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#080b1b;color:white;padding:18px}
+header{text-align:center;padding:25px 10px}
+header h1{font-size:34px;color:#a78bfa;margin:5px}
+header p{color:#b8b5d5}
+nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+nav a{color:white;text-decoration:none;background:#211b43;padding:10px 14px;border-radius:20px}
+.container{max-width:950px;margin:auto}
+.card{background:linear-gradient(135deg,#171b38,#241744);border:1px solid #493878;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 25px #0005}
+h2{color:#c4b5fd;margin-top:0}
+input,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #5c4b91;border-radius:9px;background:#10152c;color:white}
+button{border:0;border-radius:9px;padding:10px 14px;margin:5px 3px;background:#8b5cf6;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#a78bfa;color:#17112e}
+.item{background:#11152d;padding:14px;border-radius:12px;margin:10px 0;border:1px solid #35305c}
+.small{color:#b8b5d5;font-size:13px}
+.bar{height:9px;background:#34304f;border-radius:10px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#11152d;padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#c4b5fd}
+@media(max-width:550px){body{padding:10px}.stats{grid-template-columns:1fr 1fr}header h1{font-size:27px}}
 </style>
 </head>
 <body>
+<div class="container">
 <header>
 <h1>🌌 LIFEVERSE 3D</h1>
 <p>Your Student Life. Your Digital Universe.</p>
 </header>
-<main>
-<section class="hero">
-<div class="tag">STUDENT PRODUCTIVITY UNIVERSE</div>
-<h2>Welcome to Your Study Galaxy 🚀</h2>
-<p>Plan smarter. Learn better. Build your future.</p>
-</section>
 
-<section class="grid">
-<div class="card"><strong id="total">0</strong><span>TOTAL TASKS</span></div>
-<div class="card"><strong id="completed">0</strong><span>COMPLETED</span></div>
-<div class="card"><strong id="pending">0</strong><span>PENDING</span></div>
-</section>
+<nav>
+<a href="#study">📚 Study</a>
+<a href="#skills">💫 Skills</a>
+<a href="#career">🚀 Career</a>
+</nav>
 
-<section class="panel">
-<h3>📊 Study Progress</h3>
-<p id="progressText">0% Completed</p>
-<div class="progress"><div id="progressBar"></div></div>
-</section>
-
-<section class="panel">
-<h3>📚 Study Planet – Add a Task</h3>
-<form id="taskForm">
-<input id="taskTitle" placeholder="Enter study task" maxlength="100" required>
-<select id="subject" required>
-<option value="">Choose Subject</option>
-<option>Python</option><option>Data Structures</option>
-<option>Mathematics</option><option>DBMS</option>
-<option>Computer Networks</option><option>Operating Systems</option>
-<option>Other</option>
-</select>
-<select id="priority">
-<option value="High">High Priority</option>
-<option value="Medium" selected>Medium Priority</option>
-<option value="Low">Low Priority</option>
-</select>
-<input type="date" id="deadline">
-<button type="submit">＋ Add Study Task</button>
-</form>
-</section>
-
-<section class="panel">
-<h3>🌟 My Study Tasks</h3>
-<div class="filters">
-<button class="active" data-filter="All">All</button>
-<button data-filter="Pending">Pending</button>
-<button data-filter="Completed">Completed</button>
+<section class="card">
+<h2>🌟 My Student Dashboard</h2>
+<div class="stats">
+<div class="stat"><strong id="totalTasks">0</strong>Study Tasks</div>
+<div class="stat"><strong id="completedTasks">0</strong>Completed</div>
+<div class="stat"><strong id="skillCount">0</strong>Skills</div>
 </div>
+</section>
+
+<section class="card" id="study">
+<h2>📚 Smart Study Planner</h2>
+<input id="taskTitle" placeholder="Enter study task">
+<input id="taskSubject" placeholder="Subject name">
+<select id="taskPriority">
+<option>Medium</option><option>High</option><option>Low</option>
+</select>
+<input id="taskDeadline" type="date">
+<button onclick="addTask()">+ Add Study Task</button>
+<button onclick="makePlan()">✨ Generate Daily Plan</button>
+<div id="plan"></div>
 <div id="taskList"></div>
 </section>
 
-<section class="panel">
-<h3>🤖 Smart Daily Study Planner</h3>
-<p class="note">Create a suggested schedule based on your pending tasks and priority.</p>
-<select id="studyHours">
-<option value="2">2 Hours</option><option value="3" selected>3 Hours</option>
-<option value="4">4 Hours</option><option value="5">5 Hours</option>
-<option value="6">6 Hours</option><option value="8">8 Hours</option>
-</select>
-<button class="primary" id="generate">✨ Generate Smart Schedule</button>
-<div id="scheduleResult"></div>
-<p class="note">Rule-based planner. It does not use an external AI model.</p>
-</section>
-
-<section class="panel">
-<h3>🌌 Skill Galaxy – Track Your Skills</h3>
-<p class="note">Add your skills and track how much you have learned.</p>
-<form id="skillForm">
-<input id="skillName" placeholder="Enter skill name" maxlength="60" required>
-<select id="skillCategory" required>
-<option value="">Choose Category</option>
+<section class="card" id="skills">
+<h2>💫 Skill Galaxy</h2>
+<input id="skillName" placeholder="Enter skill name">
+<select id="skillCategory">
 <option>Programming</option><option>Web Development</option>
 <option>Database</option><option>Communication</option>
 <option>Design</option><option>Other</option>
@@ -146,215 +75,155 @@ form button{grid-column:auto}
 <select id="skillLevel">
 <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
 </select>
-<input id="skillProgress" type="number" min="0" max="100" value="20" placeholder="Progress %">
-<button type="submit">＋ Add My Skill</button>
-</form>
+<input id="skillProgress" type="number" min="0" max="100" placeholder="Progress %">
+<button onclick="addSkill()">+ Add My Skill</button>
 <div id="skillList"></div>
 </section>
 
-<section class="panel">
-<h3>🎯 Daily Motivation</h3>
-<p id="quote" style="color:#c4b5fd;line-height:1.7">Small steps every day create big achievements. Keep going! 🚀</p>
-<button id="newQuote" style="margin-top:14px">New Motivation ✨</button>
+<section class="card" id="career">
+<h2>🚀 Career Station</h2>
+<p class="small">Set your career goal and track your journey.</p>
+<input id="careerGoal" placeholder="Your Career Goal (e.g. Software Developer)">
+<select id="careerJob">
+<option value="">Select Target Job</option>
+<option>Software Developer</option>
+<option>Web Developer</option>
+<option>Python Developer</option>
+<option>Data Analyst</option>
+<option>AI / ML Engineer</option>
+<option>Cyber Security Analyst</option>
+<option>Other</option>
+</select>
+<input id="careerCompany" placeholder="Dream Company (optional)">
+<input id="careerSkills" placeholder="Required Skills (e.g. Python, SQL, Java)">
+<input id="careerDeadline" type="date">
+<label class="small">Career Preparation Progress (%)</label>
+<input id="careerProgress" type="number" min="0" max="100" placeholder="0 to 100">
+<button onclick="saveCareer()">💾 Save Career Goal</button>
+<div id="careerDisplay"></div>
 </section>
-</main>
-<footer>© 2026 LIFEVERSE 3D | Your Student Life. Your Digital Universe.</footer>
+
+<footer style="text-align:center;color:#aaa;padding:25px">
+Your future starts with today's effort. 🌟
+</footer>
+</div>
 
 <script>
-const TASK_KEY="lifeverse_smart_study_tasks";
-const SKILL_KEY="lifeverse_skill_galaxy";
+let tasks=JSON.parse(localStorage.getItem("lifeverse_smart_study_tasks")||"[]");
+let skills=JSON.parse(localStorage.getItem("lifeverse_skill_galaxy")||"[]");
+let career=JSON.parse(localStorage.getItem("lifeverse_career_station")||"null");
 
-function readData(key){
-try{
-const value=JSON.parse(localStorage.getItem(key)||"[]");
-return Array.isArray(value)?value:[];
-}catch(e){return [];}
+function saveTasks(){localStorage.setItem("lifeverse_smart_study_tasks",JSON.stringify(tasks));}
+function saveSkills(){localStorage.setItem("lifeverse_skill_galaxy",JSON.stringify(skills));}
+
+function addTask(){
+let title=document.getElementById("taskTitle").value.trim();
+let subject=document.getElementById("taskSubject").value.trim();
+if(!title||!subject){alert("Please enter task and subject.");return;}
+tasks.push({title,subject,priority:document.getElementById("taskPriority").value,deadline:document.getElementById("taskDeadline").value,done:false});
+saveTasks();renderTasks();
+document.getElementById("taskTitle").value="";
+document.getElementById("taskSubject").value="";
 }
-
-let tasks=readData(TASK_KEY);
-let skills=readData(SKILL_KEY);
-let filter="All";
-const el=id=>document.getElementById(id);
-
-function saveTasks(){
-localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
-renderTasks();
-}
-
 function renderTasks(){
-const total=tasks.length;
-const completed=tasks.filter(t=>t.completed).length;
-const pending=total-completed;
-const percentage=total?Math.round(completed/total*100):0;
-el("total").textContent=total;
-el("completed").textContent=completed;
-el("pending").textContent=pending;
-el("progressText").textContent=percentage+"% Completed";
-el("progressBar").style.width=percentage+"%";
-
-const visible=tasks.filter(t=>filter==="All"||(filter==="Pending"&&!t.completed)||(filter==="Completed"&&t.completed));
-el("taskList").innerHTML="";
-if(!visible.length){
-el("taskList").innerHTML='<div class="empty">No tasks found. Add your first task! 🌟</div>';
-return;
-}
-visible.forEach(task=>{
-const box=document.createElement("div");
-box.className="task"+(task.completed?" done":"");
-const info=document.createElement("div");
-info.className="task-info";
-const title=document.createElement("strong");
-title.textContent=task.title;
-const meta=document.createElement("div");
-meta.className="meta";
-meta.textContent=task.subject+" • "+task.priority+" Priority"+(task.deadline?" • Deadline: "+task.deadline:"");
-info.append(title,meta);
-const actions=document.createElement("div");
-actions.className="actions";
-const done=document.createElement("button");
-done.textContent=task.completed?"Undo":"Done";
-done.onclick=()=>{task.completed=!task.completed;saveTasks();};
-const del=document.createElement("button");
-del.textContent="Delete";del.className="delete";
-del.onclick=()=>{if(confirm("Delete this task?")){tasks=tasks.filter(t=>t.id!==task.id);saveTasks();}};
-actions.append(done,del);
-box.append(info,actions);
-el("taskList").append(box);
-});
-}
-
-el("taskForm").addEventListener("submit",e=>{
-e.preventDefault();
-const title=el("taskTitle").value.trim();
-const subject=el("subject").value;
-if(!title||!subject)return;
-tasks.unshift({
-id:Date.now().toString()+Math.random(),
-title,subject,priority:el("priority").value,
-deadline:el("deadline").value,completed:false
-});
-e.target.reset();
-el("priority").value="Medium";
-saveTasks();
-});
-
-document.querySelectorAll("[data-filter]").forEach(button=>{
-button.onclick=()=>{
-filter=button.dataset.filter;
-document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-renderTasks();
-};
-});
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function formatTime(minutes){
-const h=Math.floor(minutes/60)%24,m=minutes%60;
-return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
-}
-
-el("generate").onclick=()=>{
-const pending=tasks.filter(t=>!t.completed);
-const output=el("scheduleResult");
-if(!pending.length){output.innerHTML='<p class="empty">Add pending study tasks first! 📚</p>';return;}
-const rank={High:3,Medium:2,Low:1};
-const sorted=[...pending].sort((a,b)=>rank[b.priority]-rank[a.priority]);
-const hours=Number(el("studyHours").value);
-const breaks=Math.min(sorted.length-1,Math.floor((hours*60)/60));
-const study=hours*60-breaks*10;
-const base=Math.floor(study/sorted.length);
-let current=9*60;
-let html="<h3 style='margin-top:20px'>Your Suggested Timetable 🚀</h3>";
-sorted.forEach((task,i)=>{
-const duration=i===sorted.length-1?study-base*(sorted.length-1):base;
-const start=current,end=current+duration;
-html+=`<div class="schedule-item"><strong>${i+1}. ${escapeHTML(task.title)}</strong><div class="meta">${escapeHTML(task.subject)} • ${escapeHTML(task.priority)} Priority</div><div class="schedule-time">${formatTime(start)} – ${formatTime(end)} | ${duration} minutes</div></div>`;
-current=end;
-if(i<sorted.length-1&&breaks>0){html+='<p style="text-align:center;color:#36d6c1;padding:9px">☕ 10-minute break</p>';current+=10;}
-});
-output.innerHTML=html+'<p class="note">✓ Your suggested schedule is ready!</p>';
-};
-
-function saveSkills(){
-localStorage.setItem(SKILL_KEY,JSON.stringify(skills));
-renderSkills();
-}
-
-function renderSkills(){
-const list=el("skillList");
+let list=document.getElementById("taskList");
 list.innerHTML="";
-if(!skills.length){list.innerHTML='<div class="empty">No skills added yet. Start building your Skill Galaxy! 🌌</div>';return;}
-skills.forEach(skill=>{
-const box=document.createElement("div");
-box.className="skill";
-const top=document.createElement("div");
-top.className="skill-top";
-const name=document.createElement("strong");
-name.textContent=skill.name;
-const percentage=document.createElement("span");
-percentage.textContent=skill.progress+"%";
-top.append(name,percentage);
-const meta=document.createElement("p");
-meta.className="meta";
-meta.textContent=skill.category+" • "+skill.level;
-const bar=document.createElement("div");
-bar.className="progress";
-bar.style.marginTop="12px";
-const fill=document.createElement("div");
-fill.style.width=skill.progress+"%";
-bar.append(fill);
-const actions=document.createElement("div");
-actions.className="skill-actions";
-const increase=document.createElement("button");
-increase.textContent="+10% Progress";
-increase.onclick=()=>{skill.progress=Math.min(100,skill.progress+10);saveSkills();};
-const level=document.createElement("button");
-level.textContent="Change Level";
-level.onclick=()=>{
-const levels=["Beginner","Intermediate","Advanced"];
-const next=(levels.indexOf(skill.level)+1)%levels.length;
-skill.level=levels[next];saveSkills();
-};
-const remove=document.createElement("button");
-remove.textContent="Delete";remove.className="delete";
-remove.onclick=()=>{if(confirm("Delete this skill?")){skills=skills.filter(s=>s.id!==skill.id);saveSkills();}};
-actions.append(increase,level,remove);
-box.append(top,meta,bar,actions);
-list.append(box);
+tasks.forEach((t,i)=>{
+let div=document.createElement("div");div.className="item";
+let title=document.createElement("b");title.textContent=(t.done?"✅ ":"📖 ")+t.title;
+let info=document.createElement("p");info.className="small";info.textContent=t.subject+" | "+t.priority+" | "+(t.deadline||"No deadline");
+let done=document.createElement("button");done.textContent=t.done?"Undo":"Done";done.onclick=()=>{tasks[i].done=!tasks[i].done;saveTasks();renderTasks();};
+let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{tasks.splice(i,1);saveTasks();renderTasks();};
+div.append(title,info,done,del);list.appendChild(div);
 });
+document.getElementById("totalTasks").textContent=tasks.length;
+document.getElementById("completedTasks").textContent=tasks.filter(t=>t.done).length;
+}
+function makePlan(){
+let pending=tasks.filter(t=>!t.done);
+let plan=document.getElementById("plan");plan.innerHTML="";
+let heading=document.createElement("h3");heading.textContent="✨ Your Suggested Study Plan";plan.appendChild(heading);
+if(!pending.length){plan.textContent="No pending tasks. Add a study task first!";return;}
+pending.sort((a,b)=>({High:1,Medium:2,Low:3}[a.priority]-{High:1,Medium:2,Low:3}[b.priority]));
+pending.forEach((t,i)=>{
+let p=document.createElement("p");p.textContent=(i+1)+". "+t.title+" ("+t.subject+") – 45 min";plan.appendChild(p);
+});
+let breakText=document.createElement("p");breakText.className="small";breakText.textContent="Remember to take a 10-minute break after each study session.";
+plan.appendChild(breakText);
 }
 
-el("skillForm").addEventListener("submit",e=>{
-e.preventDefault();
-const name=el("skillName").value.trim();
-const category=el("skillCategory").value;
-const progress=Number(el("skillProgress").value);
-if(!name||!category||!Number.isFinite(progress)||progress<0||progress>100)return;
-skills.unshift({
-id:Date.now().toString()+Math.random(),
-name,category,level:el("skillLevel").value,progress
+function addSkill(){
+let name=document.getElementById("skillName").value.trim();
+let progress=Number(document.getElementById("skillProgress").value);
+if(!name||document.getElementById("skillProgress").value===""||progress<0||progress>100){alert("Enter a skill name and progress between 0 and 100.");return;}
+skills.push({name,category:document.getElementById("skillCategory").value,level:document.getElementById("skillLevel").value,progress});
+saveSkills();renderSkills();
+document.getElementById("skillName").value="";
+document.getElementById("skillProgress").value="";
+}
+function renderSkills(){
+let list=document.getElementById("skillList");list.innerHTML="";
+skills.forEach((s,i)=>{
+let div=document.createElement("div");div.className="item";
+let name=document.createElement("b");name.textContent=s.name;
+let info=document.createElement("p");info.className="small";info.textContent=s.category+" | "+s.level+" | "+s.progress+"%";
+let bar=document.createElement("div");bar.className="bar";
+let fill=document.createElement("div");fill.className="fill";fill.style.width=s.progress+"%";bar.appendChild(fill);
+let plus=document.createElement("button");plus.textContent="+10%";plus.onclick=()=>{s.progress=Math.min(100,s.progress+10);saveSkills();renderSkills();};
+let level=document.createElement("button");level.textContent="Change Level";level.onclick=()=>{s.level=({Beginner:"Intermediate",Intermediate:"Advanced",Advanced:"Beginner"})[s.level];saveSkills();renderSkills();};
+let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{skills.splice(i,1);saveSkills();renderSkills();};
+div.append(name,info,bar,plus,level,del);list.appendChild(div);
 });
-e.target.reset();
-el("skillProgress").value=20;
-el("skillLevel").value="Beginner";
-saveSkills();
-});
+document.getElementById("skillCount").textContent=skills.length;
+}
 
-const quotes=[
-"Small steps every day create big achievements. 🚀",
-"Your future is created by what you do today.",
-"Dream big. Study smart. Build something amazing.",
-"Consistency is more powerful than motivation.",
-"Every expert was once a beginner. Keep learning!"
-];
-el("newQuote").onclick=()=>{
-el("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];
+function saveCareer(){
+let goal=document.getElementById("careerGoal").value.trim();
+let job=document.getElementById("careerJob").value;
+let progress=Number(document.getElementById("careerProgress").value);
+if(!goal||!job||document.getElementById("careerProgress").value===""||progress<0||progress>100){
+alert("Please enter your career goal, target job and progress from 0 to 100.");return;
+}
+career={
+goal:goal,job:job,
+company:document.getElementById("careerCompany").value.trim(),
+skills:document.getElementById("careerSkills").value.trim(),
+deadline:document.getElementById("careerDeadline").value,
+progress:progress
 };
-
+localStorage.setItem("lifeverse_career_station",JSON.stringify(career));
+renderCareer();
+alert("Your Career Goal has been saved!");
+}
+function renderCareer(){
+let display=document.getElementById("careerDisplay");display.innerHTML="";
+if(!career)return;
+let box=document.createElement("div");box.className="item";
+let heading=document.createElement("h3");heading.textContent="🎯 "+career.goal;
+let details=document.createElement("p");details.className="small";
+details.textContent="Target Job: "+career.job+" | Dream Company: "+(career.company||"Not added");
+let required=document.createElement("p");required.textContent="Skills to Learn: "+(career.skills||"Not added");
+let deadline=document.createElement("p");deadline.className="small";deadline.textContent="Target Date: "+(career.deadline||"Not set");
+let progress=document.createElement("p");progress.textContent="Career Progress: "+career.progress+"%";
+let bar=document.createElement("div");bar.className="bar";
+let fill=document.createElement("div");fill.className="fill";fill.style.width=career.progress+"%";bar.appendChild(fill);
+let edit=document.createElement("button");edit.textContent="Edit Goal";edit.onclick=()=>{
+document.getElementById("careerGoal").value=career.goal;
+document.getElementById("careerJob").value=career.job;
+document.getElementById("careerCompany").value=career.company;
+document.getElementById("careerSkills").value=career.skills;
+document.getElementById("careerDeadline").value=career.deadline;
+document.getElementById("careerProgress").value=career.progress;
+};
+let remove=document.createElement("button");remove.textContent="Delete Goal";remove.onclick=()=>{
+if(confirm("Delete your career goal?")){career=null;localStorage.removeItem("lifeverse_career_station");renderCareer();}
+};
+box.append(heading,details,required,deadline,progress,bar,edit,remove);
+display.appendChild(box);
+}
 renderTasks();
 renderSkills();
+renderCareer();
 </script>
 </body>
 </html>
