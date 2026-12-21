@@ -3,49 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEVERSE 3D - Student Universe</title>
+<title>LIFEVERSE 3D</title>
 <style>
+:root{--bg:#090817;--panel:#17152b;--purple:#9b72ff;--pink:#ed79dc;--text:#f5f2ff;--muted:#aaa4c5}
 *{box-sizing:border-box}
-body{margin:0;background:#070b1b;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 12px;background:linear-gradient(130deg,#171b48,#541675)}
-header h1{font-size:32px;color:#d0b8ff;margin:0}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#111831;position:sticky;top:0;z-index:10}
-nav a{color:white;text-decoration:none;background:#283052;padding:10px 13px;border-radius:20px;white-space:nowrap;font-size:13px}
-main{max-width:950px;margin:auto;padding:14px}
-section{background:#121a34;border:1px solid #303b68;border-radius:16px;padding:18px;margin:18px 0}
-h2{color:#c7b5ff;margin-top:0}
-h3{color:#b6a5ff}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;border:1px solid #46527b;background:#080f25;color:white;font-size:15px}
-button{background:linear-gradient(120deg,#7656e8,#b34fd1);border:0;color:white;padding:11px 16px;border-radius:9px;font-weight:bold;margin:4px;cursor:pointer}
-.item{background:#202b4c;padding:13px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
-.small{color:#aab6d6;font-size:13px}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#202b4c;padding:15px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#c4aaff}
-.progress{height:10px;background:#394261;border-radius:10px;overflow:hidden;margin:8px 0}
-.progress span{display:block;height:100%;background:#a77cff;width:0}
-.badge{display:inline-block;background:#26365c;padding:10px;border-radius:10px;margin:5px}
-.locked{opacity:.35}
-.timer{font-size:48px;text-align:center;color:#d4b8ff;margin:15px}
-.profile-card{text-align:center;background:#202b4c;padding:18px;border-radius:14px}
-.profile-avatar{width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,#7656e8,#d45bce);display:grid;place-items:center;font-size:36px;margin:10px auto}
-#universe{height:390px;position:relative;background:radial-gradient(ellipse at center,#17154b,#050817 70%);border-radius:15px;overflow:hidden;touch-action:pan-y}
-#spaceCanvas{width:100%;height:100%;display:block}
-.universe-label{position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none;color:#e2d7ff;text-shadow:0 0 12px #a77cff}
-#universeHint{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#b8b4df;font-size:12px;pointer-events:none}
-footer{text-align:center;color:#8792b5;padding:25px}
-[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#100e20ee;backdrop-filter:blur(14px);border-bottom:1px solid #30284d;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:21px;font-weight:900;color:#c2a8ff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#ddd4ff;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:65px 18px 35px;background:radial-gradient(ellipse at top,#38205e 0%,#090817 68%)}
+.hero h1{font-size:clamp(32px,7vw,58px);margin:10px 0;background:linear-gradient(90deg,#fff,#bb8cff,#ff9be8);background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.6}
+.tag{color:#c5aaff;font-size:12px;letter-spacing:3px}
+button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(110deg,#8054ed,#c15fd9);color:white;font-weight:bold;cursor:pointer;margin:4px}
+button.secondary{background:#30284d}
+button.danger{background:#9c365f}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#0e0c1c;border:1px solid #40365e;border-radius:9px;color:white;font-size:15px}
+label{font-size:13px;color:#c9bce8}
+.container{width:min(1100px,92%);margin:auto}
+section{padding:30px 0;scroll-margin-top:75px}
+.section-title{font-size:25px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#1c1933,#121020);border:1px solid #33294e;border-radius:16px;padding:18px;min-width:0}
+.card h3{margin:4px 0 12px}
+.stat{font-size:29px;color:#c6a4ff;font-weight:bold}
+.small{font-size:12px;color:var(--muted)}
+.progress{height:8px;background:#332b49;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#8a61f5,#f07cda);width:0}
+.item{padding:12px;background:#100e20;border:1px solid #302747;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+.item strong{display:block;margin-bottom:5px}
+.item button{font-size:12px;padding:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#spaceCanvas{width:100%;height:330px;display:block;border-radius:16px;background:#090817;touch-action:pan-y}
+.universe-box{position:relative;overflow:hidden;border-radius:16px;border:1px solid #40305f;background:#090817}
+.universe-title{position:absolute;top:15px;left:0;right:0;text-align:center;pointer-events:none}
+.universe-title h3{margin:0}
+.universe-controls{text-align:center;padding:8px}
+.badge{display:inline-block;padding:7px 10px;background:#30264a;border-radius:20px;margin:4px;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #302747}
+#timer{font-size:48px;text-align:center;color:#d1b6ff;font-weight:bold;padding:12px}
+@media(max-width:700px){
+ header{align-items:flex-start;flex-direction:column;padding:12px 4%}
+ nav{gap:8px 13px}
+ nav a{font-size:12px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:45px 14px 25px}
+ .form-grid{grid-template-columns:1fr}
+ #spaceCanvas{height:280px}
+ .card{padding:15px}
+ section{padding:23px 0}
+}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🌌 LIFEVERSE 3D</h1>
-<p>Your Student Life. Your Digital Universe.</p>
-</header>
-
+<div class="logo">🌌 LIFEVERSE 3D</div>
 <nav>
-<a href="#universeSection">3D Universe</a>
 <a href="#dashboard">Home</a>
 <a href="#profile">Profile</a>
 <a href="#study">Study</a>
@@ -53,392 +69,268 @@ footer{text-align:center;color:#8792b5;padding:25px}
 <a href="#projects">Projects</a>
 <a href="#career">Career</a>
 <a href="#focus">Focus</a>
-<a href="#achievements">Awards</a>
+<a href="#universe">Universe</a>
 </nav>
+</header>
 
-<main>
-
-<section id="universeSection">
-<h2>🌍 Interactive 3D Universe</h2>
-<div id="universe">
-<div class="universe-label">WELCOME TO YOUR DIGITAL UNIVERSE</div>
-<canvas id="spaceCanvas"></canvas>
-<div id="universeHint">Drag to rotate • Pinch or use buttons to zoom</div>
+<div class="hero">
+<div class="tag">YOUR STUDENT LIFE. YOUR DIGITAL UNIVERSE.</div>
+<h1>Welcome to LIFEVERSE</h1>
+<p>Learn. Build. Focus. Grow. Make your student life extraordinary.</p>
+<button onclick="document.querySelector('#dashboard').scrollIntoView()">Explore My Universe ✨</button>
 </div>
-<div style="text-align:center">
-<button id="zoomIn">＋ Zoom In</button>
-<button id="zoomOut">－ Zoom Out</button>
-<button id="resetPlanet">Reset Planet</button>
-</div>
-<p class="small">Explore your student universe. Touch and drag the planet to rotate it.</p>
-</section>
 
+<main class="container">
 <section id="dashboard">
-<h2>🚀 Student Dashboard</h2>
-<p>Welcome to your digital student universe!</p>
-<div class="statgrid">
-<div class="stat"><strong id="totalTasks">0</strong>Total Tasks</div>
-<div class="stat"><strong id="doneTasks">0</strong>Completed</div>
-<div class="stat"><strong id="skillCount">0</strong>Skills</div>
-<div class="stat"><strong id="projectCount">0</strong>Projects</div>
+<h2 class="section-title">🚀 Student Dashboard</h2>
+<p class="sub">Your complete student life at one place.</p>
+<div class="grid">
+<div class="card"><div class="small">Total Study Tasks</div><div class="stat" id="totalTasks">0</div></div>
+<div class="card"><div class="small">Completed Tasks</div><div class="stat" id="doneTasks">0</div></div>
+<div class="card"><div class="small">Your Skills</div><div class="stat" id="skillCount">0</div></div>
+<div class="card"><div class="small">Your Projects</div><div class="stat" id="projectCount">0</div></div>
+<div class="card"><div class="small">Focus Sessions</div><div class="stat" id="sessionCount">0</div></div>
+<div class="card"><div class="small">Achievement Points</div><div class="stat" id="points">0</div></div>
 </div>
-<h3>Study Progress</h3>
-<div class="progress"><span id="studyProgress"></span></div>
-<p id="progressText" class="small">0% completed</p>
+<div class="card" style="margin-top:14px">
+<strong>Study Progress</strong>
+<div class="progress"><span id="studyBar"></span></div>
+<div class="small" id="progressText">0% completed</div>
+</div>
 </section>
 
 <section id="profile">
-<h2>👤 Student Profile</h2>
-<div id="profileDisplay" class="profile-card">
-<div class="profile-avatar">👨‍🎓</div>
-<h3 id="displayName">Student Name</h3>
-<p id="displayEmail" class="small">Your email</p>
-<p id="displayCollege">Your College</p>
-<p id="displayBranch">Your Branch</p>
-<p id="displayYear">Your Year</p>
-<button id="editProfile">✏️ Edit Profile</button>
+<h2 class="section-title">👩‍🎓 Student Profile</h2>
+<p class="sub">Create your student identity.</p>
+<div class="card">
+<div class="form-grid">
+<div><label>Full Name</label><input id="pName" placeholder="Enter your name"></div>
+<div><label>Email</label><input id="pEmail" type="email" placeholder="Enter email"></div>
+<div><label>College</label><input id="pCollege" placeholder="College name"></div>
+<div><label>Branch</label><input id="pBranch" placeholder="CSE / AI & ML"></div>
 </div>
-<div id="profileForm" hidden>
-<input id="studentName" placeholder="Full Name">
-<input id="studentEmail" type="email" placeholder="Email">
-<input id="studentCollege" placeholder="College Name">
-<input id="studentBranch" placeholder="Branch">
-<select id="studentYear">
-<option>1st Year</option><option selected>2nd Year</option><option>3rd Year</option><option>Final Year</option>
-</select>
-<button id="saveProfile">Save Profile</button>
-<button id="cancelProfile">Cancel</button>
+<label>Year</label>
+<select id="pYear"><option>2nd Year</option><option>3rd Year</option><option>Final Year</option></select>
+<button onclick="saveProfile()">Save Profile</button>
+<div id="profileView" class="item">Your profile will appear here.</div>
 </div>
 </section>
 
 <section id="study">
-<h2>📚 Study Planet</h2>
-<input id="taskTitle" placeholder="Task name">
-<input id="taskSubject" placeholder="Subject">
-<select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select>
-<input id="taskDate" type="date">
-<button id="addTask">＋ Add Task</button>
-<h3>My Tasks</h3>
+<h2 class="section-title">📚 Study Planet</h2>
+<p class="sub">Plan your learning and complete your tasks.</p>
+<div class="card">
+<label>Task Name</label><input id="taskName" placeholder="Example: Complete Python assignment">
+<div class="form-grid">
+<div><label>Subject</label><input id="taskSubject" placeholder="Python"></div>
+<div><label>Priority</label><select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select></div>
+</div>
+<label>Deadline</label><input id="taskDate" type="date">
+<button onclick="addTask()">＋ Add Study Task</button>
 <div id="taskList"></div>
+</div>
 </section>
 
 <section id="skills">
-<h2>💡 Skill Galaxy</h2>
-<input id="skillName" placeholder="Enter skill name">
-<select id="skillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-<button id="addSkill">＋ Add Skill</button>
+<h2 class="section-title">💡 Skill Galaxy</h2>
+<p class="sub">Track the skills you are learning.</p>
+<div class="card">
+<label>Skill Name</label><input id="skillName" placeholder="Example: Python, Java, Communication">
+<label>Skill Level</label><select id="skillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+<button onclick="addSkill()">＋ Add Skill</button>
 <div id="skillList"></div>
+</div>
 </section>
 
 <section id="projects">
-<h2>🏝️ Project Island</h2>
-<input id="projectName" placeholder="Project name">
-<textarea id="projectDescription" placeholder="Project description"></textarea>
-<input id="projectTech" placeholder="Technologies used">
-<input id="projectLink" placeholder="GitHub repository link">
-<select id="projectStatus"><option>Planning</option><option>In Progress</option><option>Completed</option></select>
-<button id="addProject">＋ Add Project</button>
+<h2 class="section-title">🏝️ Project Island</h2>
+<p class="sub">Save your portfolio projects.</p>
+<div class="card">
+<label>Project Name</label><input id="projectName" placeholder="Project title">
+<label>Description</label><textarea id="projectDesc" placeholder="What does your project do?"></textarea>
+<label>Technologies</label><input id="projectTech" placeholder="Python, HTML, CSS">
+<label>GitHub URL</label><input id="projectUrl" placeholder="https://github.com/...">
+<label>Project Status</label><select id="projectStatus"><option>Planning</option><option>In Progress</option><option>Completed</option></select>
+<button onclick="addProject()">＋ Add Project</button>
 <div id="projectList"></div>
+</div>
 </section>
 
 <section id="career">
-<h2>🎯 Career Station</h2>
-<input id="careerGoal" placeholder="Your career goal">
-<input id="careerJob" placeholder="Target job role">
-<input id="careerCompany" placeholder="Dream company">
-<input id="careerSkills" placeholder="Skills you need">
-<label>Career progress (%)</label>
-<input id="careerProgress" type="number" min="0" max="100" value="0">
-<button id="saveCareer">Save Career Goal</button>
-<div id="careerResult"></div>
+<h2 class="section-title">🎯 Career Station</h2>
+<p class="sub">Define your career destination.</p>
+<div class="card">
+<label>Career Goal</label><input id="careerGoal" placeholder="Become a Software Developer">
+<label>Target Job</label><input id="careerJob" placeholder="Software Developer">
+<label>Dream Company</label><input id="careerCompany" placeholder="Company name">
+<label>Required Skills</label><textarea id="careerSkills" placeholder="Python, DSA, SQL..."></textarea>
+<label>Career Progress: <span id="careerValue">0</span>%</label>
+<input id="careerProgress" type="range" min="0" max="100" value="0" oninput="careerValue.textContent=this.value">
+<button onclick="saveCareer()">Save Career Goal</button>
+<div id="careerView" class="item">Your career goal will appear here.</div>
+</div>
 </section>
 
 <section id="focus">
-<h2>⏱️ Focus Zone</h2>
-<p class="small">Study for 25 minutes. Take a 5-minute break.</p>
-<div class="timer" id="timerDisplay">25:00</div>
+<h2 class="section-title">⏱️ Focus Zone</h2>
+<p class="sub">Stay focused with study and break sessions.</p>
+<div class="card">
+<div id="timer">25:00</div>
 <div style="text-align:center">
-<button id="studyMode">Study 25 min</button>
-<button id="breakMode">Break 5 min</button>
-<button id="startTimer">Start</button>
-<button id="pauseTimer">Pause</button>
-<button id="resetTimer">Reset</button>
+<button onclick="startTimer()">Start</button>
+<button class="secondary" onclick="pauseTimer()">Pause</button>
+<button class="secondary" onclick="resetTimer()">Reset</button>
+<button class="secondary" onclick="setBreak()">5 Min Break</button>
 </div>
-<p style="text-align:center">Completed focus sessions: <strong id="focusCount">0</strong></p>
+<p class="small" style="text-align:center">Completed Focus Sessions: <strong id="focusCount">0</strong></p>
+</div>
 </section>
 
 <section id="achievements">
-<h2>🏆 Achievement Space</h2>
-<div class="statgrid">
-<div class="stat"><strong id="points">0</strong>Total Points</div>
-<div class="stat"><strong id="badgeCount">0</strong>Badges Unlocked</div>
-</div>
-<h3>My Badges</h3>
+<h2 class="section-title">🏆 Achievement Space</h2>
+<p class="sub">Every small step is a big achievement.</p>
+<div class="card">
+<div class="stat" id="achievementPoints">0 Points</div>
 <div id="badgeList"></div>
+</div>
 </section>
 
+<section id="universe">
+<h2 class="section-title">🪐 Interactive Universe</h2>
+<p class="sub">Explore your digital universe.</p>
+<div class="universe-box">
+<div class="universe-title"><h3>My Student Universe ✨</h3></div>
+<canvas id="spaceCanvas"></canvas>
+</div>
+<div class="universe-controls">
+<button onclick="zoomPlanet(0.12)">＋ Zoom In</button>
+<button onclick="zoomPlanet(-0.12)">－ Zoom Out</button>
+<button class="secondary" onclick="resetPlanet()">Reset Planet</button>
+</div>
+</section>
 </main>
-<footer>LIFEVERSE 3D — Build your future, one step at a time. 🌌</footer>
+
+<footer>🌌 LIFEVERSE 3D · Your Student Life. Your Digital Universe.</footer>
 
 <script>
-const $=id=>document.getElementById(id);
+const getData=(key,def=[])=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
+const saveData=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let tasks=getData('lv_tasks'),skills=getData('lv_skills'),projects=getData('lv_projects');
+let sessions=Number(localStorage.getItem('lv_sessions')||0);
+let timerSeconds=1500,timerInterval=null;
 
-function load(key,fallback){
- try{return JSON.parse(localStorage.getItem(key))??fallback}
- catch(e){return fallback}
+function saveProfile(){
+let p={name:pName.value,email:pEmail.value,college:pCollege.value,branch:pBranch.value,year:pYear.value};
+saveData('lv_profile',p);renderProfile();
 }
-function save(key,data){localStorage.setItem(key,JSON.stringify(data))}
-function button(label,action){
- const b=document.createElement("button");
- b.textContent=label;b.addEventListener("click",action);return b;
+function renderProfile(){
+let p=getData('lv_profile',{});
+pName.value=p.name||'';pEmail.value=p.email||'';pCollege.value=p.college||'';pBranch.value=p.branch||'';pYear.value=p.year||'2nd Year';
+profileView.textContent=p.name?`${p.name} · ${p.branch} · ${p.year} · ${p.college}`:'Your profile will appear here.';
 }
-function addText(parent,tag,value){
- const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;
+function addTask(){
+if(!taskName.value.trim()){alert('Please enter a task name');return}
+tasks.push({id:Date.now(),name:taskName.value,subject:taskSubject.value,priority:taskPriority.value,date:taskDate.value,done:false});
+saveData('lv_tasks',tasks);taskName.value='';taskSubject.value='';render();
 }
-
-let profile=load("lv_profile",null);
-let tasks=load("lv_tasks",[]);
-let skills=load("lv_skills",[]);
-let projects=load("lv_projects",[]);
-let career=load("lv_career",null);
-let sessions=load("lv_sessions",0);
-
-function showProfile(){
- if(!profile)return;
- $("displayName").textContent=profile.name;
- $("displayEmail").textContent=profile.email;
- $("displayCollege").textContent=profile.college;
- $("displayBranch").textContent=profile.branch;
- $("displayYear").textContent=profile.year;
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);saveData('lv_tasks',tasks);render()}
+function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);saveData('lv_tasks',tasks);render()}
+function addSkill(){
+if(!skillName.value.trim()){alert('Please enter a skill');return}
+skills.push({id:Date.now(),name:skillName.value,level:skillLevel.value});
+saveData('lv_skills',skills);skillName.value='';render();
 }
-function openProfileForm(){
- $("profileForm").hidden=false;$("profileDisplay").hidden=true;
- $("studentName").value=profile?.name||"";
- $("studentEmail").value=profile?.email||"";
- $("studentCollege").value=profile?.college||"";
- $("studentBranch").value=profile?.branch||"";
- $("studentYear").value=profile?.year||"2nd Year";
+function deleteSkill(id){skills=skills.filter(s=>s.id!==id);saveData('lv_skills',skills);render()}
+function changeSkill(id){
+let s=skills.find(x=>x.id===id);let levels=['Beginner','Intermediate','Advanced'];
+s.level=levels[(levels.indexOf(s.level)+1)%3];saveData('lv_skills',skills);render();
 }
-$("editProfile").addEventListener("click",openProfileForm);
-$("saveProfile").addEventListener("click",()=>{
- const name=$("studentName").value.trim();
- if(!name){alert("Please enter your name.");return}
- profile={name,email:$("studentEmail").value.trim(),college:$("studentCollege").value.trim(),branch:$("studentBranch").value.trim(),year:$("studentYear").value};
- save("lv_profile",profile);showProfile();
- $("profileForm").hidden=true;$("profileDisplay").hidden=false;
- alert("Profile saved!");
-});
-$("cancelProfile").addEventListener("click",()=>{
- $("profileForm").hidden=true;$("profileDisplay").hidden=false;
-});
-if(!profile)openProfileForm();else showProfile();
-
-function renderTasks(){
- const list=$("taskList");list.replaceChildren();
- tasks.forEach((t,i)=>{
-  const div=document.createElement("div");div.className="item";
-  addText(div,"strong",(t.done?"✅ ":"📖 ")+t.title);
-  addText(div,"p",t.subject+" | "+t.priority+" | "+(t.date||"No deadline"));
-  div.append(button(t.done?"Undo":"Complete",()=>{
-   tasks[i].done=!tasks[i].done;save("lv_tasks",tasks);renderAll();
-  }));
-  div.append(button("Delete",()=>{
-   tasks.splice(i,1);save("lv_tasks",tasks);renderAll();
-  }));
-  list.append(div);
- });
+function addProject(){
+if(!projectName.value.trim()){alert('Please enter project name');return}
+projects.push({id:Date.now(),name:projectName.value,desc:projectDesc.value,tech:projectTech.value,url:projectUrl.value,status:projectStatus.value});
+saveData('lv_projects',projects);projectName.value='';projectDesc.value='';projectTech.value='';projectUrl.value='';render();
 }
-$("addTask").addEventListener("click",()=>{
- const title=$("taskTitle").value.trim();
- if(!title){alert("Please enter a task name.");return}
- tasks.push({title,subject:$("taskSubject").value.trim()||"General",priority:$("taskPriority").value,date:$("taskDate").value,done:false});
- save("lv_tasks",tasks);$("taskTitle").value="";$("taskSubject").value="";$("taskDate").value="";renderAll();
-});
-
-function renderSkills(){
- const list=$("skillList");list.replaceChildren();
- skills.forEach((s,i)=>{
-  const div=document.createElement("div");div.className="item";
-  addText(div,"strong","💡 "+s.name+" — "+s.level);
-  div.append(button("Change Level",()=>{
-   const levels=["Beginner","Intermediate","Advanced"];
-   s.level=levels[(levels.indexOf(s.level)+1)%3];save("lv_skills",skills);renderAll();
-  }));
-  div.append(button("Delete",()=>{
-   skills.splice(i,1);save("lv_skills",skills);renderAll();
-  }));
-  list.append(div);
- });
+function deleteProject(id){projects=projects.filter(p=>p.id!==id);saveData('lv_projects',projects);render()}
+function saveCareer(){
+let c={goal:careerGoal.value,job:careerJob.value,company:careerCompany.value,skills:careerSkills.value,progress:careerProgress.value};
+saveData('lv_career',c);renderCareer();
 }
-$("addSkill").addEventListener("click",()=>{
- const name=$("skillName").value.trim();
- if(!name){alert("Please enter a skill name.");return}
- skills.push({name,level:$("skillLevel").value});save("lv_skills",skills);
- $("skillName").value="";renderAll();
-});
-
-function renderProjects(){
- const list=$("projectList");list.replaceChildren();
- projects.forEach((p,i)=>{
-  const div=document.createElement("div");div.className="item";
-  addText(div,"strong","🏝️ "+p.name);addText(div,"p",p.description);addText(div,"p",p.tech+" | "+p.status);
-  if(p.link){
-   try{
-    const url=new URL(p.link);
-    if(url.protocol==="https:"||url.protocol==="http:"){
-     const a=document.createElement("a");a.href=url.href;a.target="_blank";a.rel="noopener";a.textContent="Open Project Link";a.style.color="#c7b5ff";div.append(a);
-    }
-   }catch(e){}
-  }
-  div.append(button("Delete",()=>{projects.splice(i,1);save("lv_projects",projects);renderAll()}));
-  list.append(div);
- });
-}
-$("addProject").addEventListener("click",()=>{
- const name=$("projectName").value.trim();
- if(!name){alert("Please enter a project name.");return}
- projects.push({name,description:$("projectDescription").value.trim(),tech:$("projectTech").value.trim(),link:$("projectLink").value.trim(),status:$("projectStatus").value});
- save("lv_projects",projects);$("projectName").value="";$("projectDescription").value="";$("projectTech").value="";$("projectLink").value="";renderAll();
-});
-
 function renderCareer(){
- const result=$("careerResult");result.replaceChildren();if(!career)return;
- addText(result,"h3","🎯 "+career.goal);
- addText(result,"p","Target: "+career.job+" | Dream Company: "+career.company);
- addText(result,"p","Required Skills: "+career.skills);
- addText(result,"p","Progress: "+career.progress+"%");
- result.append(button("Delete Goal",()=>{career=null;save("lv_career",career);renderAll()}));
+let c=getData('lv_career',{});
+careerGoal.value=c.goal||'';careerJob.value=c.job||'';careerCompany.value=c.company||'';careerSkills.value=c.skills||'';
+careerProgress.value=c.progress||0;careerValue.textContent=c.progress||0;
+careerView.textContent=c.goal?`${c.goal} · ${c.job} · ${c.company} · ${c.progress}% progress`:'Your career goal will appear here.';
 }
-$("saveCareer").addEventListener("click",()=>{
- const goal=$("careerGoal").value.trim();
- if(!goal){alert("Please enter your career goal.");return}
- career={goal,job:$("careerJob").value.trim(),company:$("careerCompany").value.trim(),skills:$("careerSkills").value.trim(),progress:Math.max(0,Math.min(100,Number($("careerProgress").value)||0))};
- save("lv_career",career);renderAll();alert("Career goal saved!");
-});
+function startTimer(){
+if(timerInterval)return;
+timerInterval=setInterval(()=>{
+timerSeconds--;updateTimer();
+if(timerSeconds<=0){
+clearInterval(timerInterval);timerInterval=null;
+if(timerSeconds===0){sessions++;localStorage.setItem('lv_sessions',sessions);alert('Session completed! Great work! 🎉');}
+render();
+}
+},1000);
+}
+function pauseTimer(){clearInterval(timerInterval);timerInterval=null}
+function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer()}
+function setBreak(){pauseTimer();timerSeconds=300;updateTimer()}
+function updateTimer(){timer.textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
+function render(){
+taskList.innerHTML=tasks.map(t=>`<div class="item"><strong>${escapeHTML(t.name)} ${t.done?'✅':''}</strong><span class="small">${escapeHTML(t.subject)} · ${t.priority} · ${t.date||'No deadline'}</span><br><button onclick="toggleTask(${t.id})">${t.done?'Undo':'Done'}</button><button class="danger" onclick="deleteTask(${t.id})">Delete</button></div>`).join('')||'<p class="small">No study tasks yet.</p>';
+skillList.innerHTML=skills.map(s=>`<div class="item"><strong>${escapeHTML(s.name)}</strong><span class="small">${s.level}</span><br><button onclick="changeSkill(${s.id})">Change Level</button><button class="danger" onclick="deleteSkill(${s.id})">Delete</button></div>`).join('')||'<p class="small">No skills added yet.</p>';
+projectList.innerHTML=projects.map(p=>`<div class="item"><strong>${escapeHTML(p.name)}</strong><p class="small">${escapeHTML(p.desc)}<br>${escapeHTML(p.tech)}<br>Status: ${p.status}</p>${safeURL(p.url)?`<a href="${safeURL(p.url)}" target="_blank" rel="noopener" style="color:#c6a4ff">Open GitHub Project</a>`:''}<br><button class="danger" onclick="deleteProject(${p.id})">Delete</button></div>`).join('')||'<p class="small">No projects added yet.</p>';
+let done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
+totalTasks.textContent=tasks.length;doneTasks.textContent=done;skillCount.textContent=skills.length;projectCount.textContent=projects.length;sessionCount.textContent=sessions;focusCount.textContent=sessions;
+studyBar.style.width=pct+'%';progressText.textContent=pct+'% completed';
+let pts=done*10+skills.length*20+projects.length*30+sessions*10+(getData('lv_career',{}).goal?30:0);
+points.textContent=pts;achievementPoints.textContent=pts+' Points';
+let badges=[];
+if(done>=1)badges.push('🌱 First Step');
+if(done>=10)badges.push('📚 Task Master');
+if(skills.length>=1)badges.push('💡 Skill Starter');
+if(skills.length>=5)badges.push('🚀 Skill Explorer');
+if(projects.length>=1)badges.push('🏝️ Project Builder');
+if(sessions>=5)badges.push('⏱️ Focus Hero');
+if(sessions>=20)badges.push('🔥 Focus Legend');
+if(getData('lv_career',{}).goal)badges.push('🎯 Career Planner');
+badgeList.innerHTML=badges.map(b=>`<span class="badge">${b}</span>`).join('')||'<p class="small">Complete tasks and add skills to unlock badges.</p>';
+}
+function escapeHTML(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeURL(v=''){try{let u=new URL(v);return ['https:'].includes(u.protocol)?u.href:''}catch{return ''}}
 
-let remaining=1500,timer=null,mode="study";
-function showTimer(){
- $("timerDisplay").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+// Animated canvas planet
+const canvas=document.getElementById('spaceCanvas'),ctx=canvas.getContext('2d');
+let stars=[],angle=0,zoom=1,tilt=0,dragging=false,lastX=0;
+function resizeCanvas(){
+let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+stars=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5,a:Math.random()}));
 }
-function stopTimer(){if(timer){clearInterval(timer);timer=null}}
-function setMode(next){stopTimer();mode=next;remaining=mode==="study"?1500:300;showTimer()}
-$("studyMode").addEventListener("click",()=>setMode("study"));
-$("breakMode").addEventListener("click",()=>setMode("break"));
-$("startTimer").addEventListener("click",()=>{
- if(timer)return;
- timer=setInterval(()=>{
-  remaining--;
-  if(remaining<=0){
-   stopTimer();remaining=0;
-   if(mode==="study"){sessions++;save("lv_sessions",sessions);alert("Focus session completed!")}
-   else alert("Break completed!");
-   renderAll();
-  }
-  showTimer();
- },1000);
-});
-$("pauseTimer").addEventListener("click",stopTimer);
-$("resetTimer").addEventListener("click",()=>{stopTimer();remaining=mode==="study"?1500:300;showTimer()});
-
-function renderAchievements(){
- const badges=[];
- if(tasks.some(t=>t.done))badges.push(["First Step",20]);
- if(tasks.filter(t=>t.done).length>=10)badges.push(["Task Master",50]);
- if(skills.length>=1)badges.push(["Skill Starter",20]);
- if(skills.length>=5)badges.push(["Skill Explorer",50]);
- if(projects.length>=1)badges.push(["Project Builder",30]);
- if(sessions>=5)badges.push(["Focus Hero",50]);
- if(sessions>=20)badges.push(["Focus Legend",100]);
- if(career)badges.push(["Career Planner",30]);
- $("points").textContent=badges.reduce((sum,b)=>sum+b[1],0);
- $("badgeCount").textContent=badges.length;
- const all=[["🌱 First Step",tasks.some(t=>t.done)],["📚 Task Master",tasks.filter(t=>t.done).length>=10],["💡 Skill Starter",skills.length>=1],["🚀 Skill Explorer",skills.length>=5],["🏝️ Project Builder",projects.length>=1],["⏱️ Focus Hero",sessions>=5],["🔥 Focus Legend",sessions>=20],["🎯 Career Planner",!!career]];
- const list=$("badgeList");list.replaceChildren();
- all.forEach(b=>{const span=document.createElement("span");span.className="badge"+(b[1]?"":" locked");span.textContent=b[0]+(b[1]?" ✓":" 🔒");list.append(span)});
+function drawUniverse(){
+let w=canvas.clientWidth,h=canvas.clientHeight;
+ctx.clearRect(0,0,w,h);
+let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#100b25');bg.addColorStop(1,'#080817');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+stars.forEach(s=>{s.a+=.015;if(s.a>1)s.a=0;ctx.globalAlpha=Math.abs(Math.sin(s.a));ctx.fillStyle='white';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});
+ctx.globalAlpha=1;
+let x=w/2+Math.sin(angle)*tilt,y=h/2+15,r=Math.min(w*.24,h*.34)*zoom;
+ctx.save();ctx.translate(x,y);
+ctx.strokeStyle='#b18bff';ctx.lineWidth=2;ctx.globalAlpha=.65;ctx.beginPath();ctx.ellipse(0,0,r*1.65,r*.42,-.22,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+let glow=ctx.createRadialGradient(0,0,r*.3,0,0,r*1.5);glow.addColorStop(0,'#bd80ff55');glow.addColorStop(1,'#8d4bff00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,r*1.5,0,Math.PI*2);ctx.fill();
+let planet=ctx.createRadialGradient(-r*.35,-r*.4,r*.05,0,0,r);
+planet.addColorStop(0,'#f0c4ff');planet.addColorStop(.35,'#a65cf0');planet.addColorStop(.75,'#562a9d');planet.addColorStop(1,'#160e3a');
+ctx.fillStyle=planet;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#d7b2ff';ctx.globalAlpha=.4;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,r*1.65,r*.42,-.22,Math.PI,Math.PI*2);ctx.stroke();
+ctx.restore();angle+=.003;requestAnimationFrame(drawUniverse);
 }
-function renderAll(){
- renderTasks();renderSkills();renderProjects();renderCareer();renderAchievements();
- const done=tasks.filter(t=>t.done).length;
- $("totalTasks").textContent=tasks.length;$("doneTasks").textContent=done;
- $("skillCount").textContent=skills.length;$("projectCount").textContent=projects.length;
- const percent=tasks.length?Math.round(done/tasks.length*100):0;
- $("studyProgress").style.width=percent+"%";$("progressText").textContent=percent+"% completed";
- $("focusCount").textContent=sessions;
-}
-renderAll();showTimer();
-
-/* 3D UNIVERSE */
-(function(){
- const canvas=$("spaceCanvas");
- const ctx=canvas.getContext("2d");
- if(!ctx)return;
- let w=0,h=0,angle=0,zoom=1,dragging=false,lastX=0,lastY=0,tilt=0;
- let stars=[];
- function resize(){
-  const rect=canvas.getBoundingClientRect();
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  w=rect.width;h=rect.height;
-  canvas.width=w*dpr;canvas.height=h*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  stars=Array.from({length:150},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.3,a:Math.random()}));
- }
- function draw(){
-  ctx.clearRect(0,0,w,h);
-  for(const s of stars){
-   s.a+=.012;
-   ctx.globalAlpha=.35+Math.abs(Math.sin(s.a))*.65;
-   ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-  const cx=w/2,cy=h/2+5;
-  const radius=Math.min(w*.26,h*.32)*zoom;
-  ctx.save();
-  ctx.translate(cx,cy);
-  ctx.rotate(tilt);
-  ctx.strokeStyle="rgba(191,142,255,.7)";
-  ctx.lineWidth=2;
-  ctx.beginPath();ctx.ellipse(0,0,radius*1.65,radius*.48,0,0,Math.PI*2);ctx.stroke();
-  ctx.rotate(-tilt);
-  const grad=ctx.createRadialGradient(-radius*.35,-radius*.4,radius*.05,0,0,radius*1.2);
-  grad.addColorStop(0,"#d6b8ff");
-  grad.addColorStop(.35,"#8051d6");
-  grad.addColorStop(.75,"#39258b");
-  grad.addColorStop(1,"#10143d");
-  ctx.shadowColor="#8c55ff";ctx.shadowBlur=30;
-  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();
-  ctx.shadowBlur=0;
-  ctx.save();ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.clip();
-  for(let i=0;i<8;i++){
-   const x=Math.sin(angle+i*1.7)*radius*.8;
-   const y=Math.cos(i*2.1+angle*.5)*radius*.75;
-   ctx.fillStyle=i%2?"rgba(40,25,105,.35)":"rgba(222,185,255,.18)";
-   ctx.beginPath();ctx.ellipse(x,y,radius*.18,radius*.11,i,0,Math.PI*2);ctx.fill();
-  }
-  const shade=ctx.createLinearGradient(-radius,0,radius,0);
-  shade.addColorStop(0,"rgba(0,0,0,.55)");shade.addColorStop(.5,"rgba(0,0,0,0)");
-  shade.addColorStop(1,"rgba(0,0,0,.3)");
-  ctx.fillStyle=shade;ctx.fillRect(-radius,-radius,radius*2,radius*2);
-  ctx.restore();
-  ctx.restore();
-  ctx.globalAlpha=1;
-  angle+=.006;
-  requestAnimationFrame(draw);
- }
- canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
- canvas.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  angle+=(e.clientX-lastX)*.01;
-  tilt=Math.max(-.7,Math.min(.7,tilt+(e.clientY-lastY)*.004));
-  lastX=e.clientX;lastY=e.clientY;
- });
- canvas.addEventListener("pointerup",()=>dragging=false);
- canvas.addEventListener("pointercancel",()=>dragging=false);
- $("zoomIn").addEventListener("click",()=>zoom=Math.min(1.6,zoom+.1));
- $("zoomOut").addEventListener("click",()=>zoom=Math.max(.65,zoom-.1));
- $("resetPlanet").addEventListener("click",()=>{zoom=1;angle=0;tilt=0});
- window.addEventListener("resize",resize);
- resize();draw();
-})();
+function zoomPlanet(v){zoom=Math.max(.65,Math.min(1.5,zoom+v))}
+function resetPlanet(){zoom=1;angle=0;tilt=0}
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(dragging){tilt+=(e.clientX-lastX)*.5;lastX=e.clientX}});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+window.addEventListener('resize',resizeCanvas);
+renderProfile();renderCareer();render();resizeCanvas();drawUniverse();
 </script>
 </body>
 </html>
