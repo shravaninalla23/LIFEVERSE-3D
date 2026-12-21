@@ -3,343 +3,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEVERSE 3D - Student Universe</title>
+<title>LIFEVERSE 3D | Student Universe</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:15px;background:#080b1b;color:white;font-family:Arial,sans-serif}
-.container{max-width:950px;margin:auto}
-header{text-align:center;padding:22px 5px}
-header h1{color:#c4b5fd;font-size:34px;margin:5px}
-header p,.small{color:#aaa9c7}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:15px}
-nav a{background:#211b43;color:white;text-decoration:none;padding:10px 13px;border-radius:20px;font-size:13px}
-.card{background:linear-gradient(135deg,#171b38,#241744);border:1px solid #493878;border-radius:17px;padding:19px;margin:17px 0}
-h2{color:#c4b5fd;margin-top:0}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #514477;border-radius:9px;background:#10152c;color:white}
-textarea{min-height:75px}
-button{padding:10px 13px;margin:5px 3px;border:0;border-radius:9px;background:#8b5cf6;color:white;font-weight:bold;cursor:pointer}
-.item{background:#11152d;padding:14px;border-radius:12px;margin:12px 0;border:1px solid #35305c;overflow-wrap:anywhere}
-.item a{color:#67e8f9}
-.bar{height:9px;background:#34304f;border-radius:10px;overflow:hidden;margin:8px 0}
-.fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#11152d;padding:15px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#c4b5fd}
-.timer{text-align:center;padding:20px}
-#clock{font-size:clamp(55px,15vw,85px);font-weight:bold;color:#c4b5fd;margin:20px 0}
-#timerMode{color:#67e8f9;font-size:20px}
-.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.badge-card{background:#11152d;padding:15px;border:1px solid #45366c;border-radius:14px;text-align:center}
-.badge-card .emoji{font-size:35px}
-.locked{opacity:.4;filter:grayscale(1)}
-@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}header h1{font-size:27px}.badges{grid-template-columns:1fr 1fr}}
+body{margin:0;background:#080d20;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 16px;text-align:center;background:linear-gradient(135deg,#171b48,#40146b)}
+header h1{font-size:30px;margin:0;color:#bba6ff}
+header p{color:#ddd}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#111831;position:sticky;top:0;z-index:5}
+nav a{color:#ddd;text-decoration:none;background:#252d50;padding:10px 14px;border-radius:20px;white-space:nowrap;font-size:13px}
+main{max-width:950px;margin:auto;padding:15px}
+section{background:#121a34;border:1px solid #303b68;border-radius:16px;padding:18px;margin:18px 0}
+h2{color:#c7b5ff;margin-top:0}
+h3{color:#a9b8ff}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;border:1px solid #46527b;background:#080f25;color:white;font-size:15px}
+button{background:linear-gradient(120deg,#7656e8,#b34fd1);border:0;color:white;padding:11px 16px;border-radius:9px;font-weight:bold;margin:4px;cursor:pointer}
+button:active{transform:scale(.97)}
+.item{background:#202b4c;padding:13px;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
+.item button{font-size:12px}
+.small{color:#aab6d6;font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#202b4c;padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#c4aaff}
+.progress{height:10px;background:#394261;border-radius:10px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:#a77cff;width:0}
+.badge{display:inline-block;background:#26365c;padding:10px;border-radius:10px;margin:5px}
+.locked{opacity:.35}
+.timer{font-size:48px;text-align:center;color:#d4b8ff;margin:15px}
+footer{text-align:center;color:#8792b5;padding:25px}
 </style>
 </head>
 <body>
-<div class="container">
+
 <header>
-<h1>🌌 LIFEVERSE 3D</h1>
+<h1>🌌 LIFEVERSE</h1>
 <p>Your Student Life. Your Digital Universe.</p>
 </header>
+
 <nav>
-<a href="#study">📚 Study</a>
-<a href="#skills">💫 Skills</a>
-<a href="#career">🚀 Career</a>
-<a href="#projects">🏝️ Projects</a>
-<a href="#focus">⏱️ Focus</a>
-<a href="#achievements">🏆 Rewards</a>
+<a href="#dashboard">Home</a>
+<a href="#study">Study</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#career">Career</a>
+<a href="#focus">Focus</a>
+<a href="#achievements">Achievements</a>
 </nav>
 
-<section class="card">
-<h2>🌟 My Student Dashboard</h2>
-<div class="stats">
-<div class="stat"><strong id="totalTasks">0</strong>Study Tasks</div>
-<div class="stat"><strong id="completedTasks">0</strong>Completed</div>
+<main>
+
+<section id="dashboard">
+<h2>🚀 Student Dashboard</h2>
+<p>Welcome to your digital student universe!</p>
+<div class="statgrid">
+<div class="stat"><strong id="totalTasks">0</strong>Total Tasks</div>
+<div class="stat"><strong id="doneTasks">0</strong>Completed</div>
 <div class="stat"><strong id="skillCount">0</strong>Skills</div>
+<div class="stat"><strong id="projectCount">0</strong>Projects</div>
 </div>
+<h3>Study Progress</h3>
+<div class="progress"><span id="studyProgress"></span></div>
+<p id="progressText" class="small">0% completed</p>
 </section>
 
-<section class="card" id="study">
-<h2>📚 Smart Study Planner</h2>
-<input id="taskTitle" placeholder="Enter study task">
-<input id="taskSubject" placeholder="Subject name">
-<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select>
-<input id="taskDeadline" type="date">
-<button onclick="addTask()">+ Add Study Task</button>
-<button onclick="makePlan()">✨ Generate Daily Plan</button>
-<div id="plan"></div><div id="taskList"></div>
+<section id="study">
+<h2>📚 Study Planet</h2>
+<label>Task Name</label>
+<input id="taskTitle" placeholder="Example: Complete Python chapter">
+<label>Subject</label>
+<input id="taskSubject" placeholder="Example: Python">
+<label>Priority</label>
+<select id="taskPriority">
+<option>High</option><option>Medium</option><option>Low</option>
+</select>
+<label>Deadline</label>
+<input id="taskDate" type="date">
+<button id="addTask">＋ Add Task</button>
+<h3>My Tasks</h3>
+<div id="taskList"></div>
 </section>
 
-<section class="card" id="skills">
-<h2>💫 Skill Galaxy</h2>
+<section id="skills">
+<h2>💡 Skill Galaxy</h2>
 <input id="skillName" placeholder="Enter skill name">
-<select id="skillCategory"><option>Programming</option><option>Web Development</option><option>Database</option><option>Communication</option><option>Design</option><option>Other</option></select>
-<select id="skillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
-<input id="skillProgress" type="number" min="0" max="100" placeholder="Progress %">
-<button onclick="addSkill()">+ Add My Skill</button>
+<select id="skillLevel">
+<option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+</select>
+<button id="addSkill">＋ Add Skill</button>
 <div id="skillList"></div>
 </section>
 
-<section class="card" id="career">
-<h2>🚀 Career Station</h2>
-<input id="careerGoal" placeholder="Your Career Goal">
-<select id="careerJob">
-<option value="">Select Target Job</option>
-<option>Software Developer</option><option>Web Developer</option><option>Python Developer</option><option>Data Analyst</option><option>AI / ML Engineer</option><option>Cyber Security Analyst</option><option>Other</option>
-</select>
-<input id="careerCompany" placeholder="Dream Company (optional)">
-<input id="careerSkills" placeholder="Required Skills">
-<input id="careerDeadline" type="date">
-<input id="careerProgress" type="number" min="0" max="100" placeholder="Career Progress %">
-<button onclick="saveCareer()">💾 Save Career Goal</button>
-<div id="careerDisplay"></div>
-</section>
-
-<section class="card" id="projects">
+<section id="projects">
 <h2>🏝️ Project Island</h2>
-<input id="projectName" placeholder="Project Name">
-<textarea id="projectDescription" placeholder="Project Description"></textarea>
-<input id="projectTech" placeholder="Technologies Used">
-<input id="projectGithub" type="url" placeholder="GitHub Repository URL">
-<input id="projectLive" type="url" placeholder="Live Website URL (optional)">
-<select id="projectStatus"><option>Planning</option><option>In Progress</option><option>Completed</option></select>
-<button onclick="addProject()">+ Add Project</button>
+<input id="projectName" placeholder="Project name">
+<textarea id="projectDescription" placeholder="Project description"></textarea>
+<input id="projectTech" placeholder="Technologies used">
+<input id="projectLink" placeholder="GitHub repository link (optional)">
+<select id="projectStatus">
+<option>Planning</option><option>In Progress</option><option>Completed</option>
+</select>
+<button id="addProject">＋ Add Project</button>
 <div id="projectList"></div>
 </section>
 
-<section class="card" id="focus">
+<section id="career">
+<h2>🎯 Career Station</h2>
+<input id="careerGoal" placeholder="Your career goal">
+<input id="careerJob" placeholder="Target job role">
+<input id="careerCompany" placeholder="Dream company">
+<input id="careerSkills" placeholder="Skills you need">
+<label>Career progress (%)</label>
+<input id="careerProgress" type="number" min="0" max="100" value="0">
+<button id="saveCareer">Save Career Goal</button>
+<div id="careerResult"></div>
+</section>
+
+<section id="focus">
 <h2>⏱️ Focus Zone</h2>
-<div class="timer">
-<div id="timerMode">📚 Study Session</div>
-<div id="clock">25:00</div>
-<p>Completed Focus Sessions: <strong id="sessionCount">0</strong></p>
-<button onclick="startTimer()">▶ Start</button>
-<button onclick="pauseTimer()">⏸ Pause</button>
-<button onclick="resetTimer()">↻ Reset</button>
-<button onclick="setMode('study')">📚 Study 25 Min</button>
-<button onclick="setMode('break')">☕ Break 5 Min</button>
-<p id="timerMessage" class="small">Ready for your next focus session?</p>
+<p class="small">Study for 25 minutes. Take a 5-minute break.</p>
+<div class="timer" id="timerDisplay">25:00</div>
+<div style="text-align:center">
+<button id="studyMode">Study 25 min</button>
+<button id="breakMode">Break 5 min</button>
+<button id="startTimer">Start</button>
+<button id="pauseTimer">Pause</button>
+<button id="resetTimer">Reset</button>
 </div>
+<p style="text-align:center">Completed focus sessions: <strong id="focusCount">0</strong></p>
 </section>
 
-<section class="card" id="achievements">
+<section id="achievements">
 <h2>🏆 Achievement Space</h2>
-<p class="small">Complete activities and unlock your student rewards!</p>
-<div class="stats">
+<div class="statgrid">
 <div class="stat"><strong id="points">0</strong>Total Points</div>
-<div class="stat"><strong id="unlocked">0</strong>Badges Unlocked</div>
-<div class="stat"><strong id="level">Starter</strong>My Level</div>
+<div class="stat"><strong id="badgeCount">0</strong>Badges Unlocked</div>
 </div>
-<h3>⭐ My Progress</h3>
-<div class="bar"><div class="fill" id="achievementProgress" style="width:0%"></div></div>
-<p class="small" id="progressText">Start your journey to unlock rewards.</p>
-<h3>🎖️ Available Badges</h3>
-<div class="badges" id="badgeList"></div>
-<h3>🔥 Daily Activity Streak</h3>
-<div class="item">
-<p>Current Streak: <strong id="streak">0</strong> days</p>
-<p class="small">Complete at least one study task or focus session each day to maintain your streak.</p>
-</div>
+<h3>My Badges</h3>
+<div id="badgeList"></div>
 </section>
 
-<footer style="text-align:center;color:#aaa;padding:20px">Your future starts with today's effort. 🌟</footer>
-</div>
+</main>
+<footer>LIFEVERSE — Build your future, one step at a time. 🌌</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
-let tasks=read("lifeverse_smart_study_tasks",[]);
-let skills=read("lifeverse_skill_galaxy",[]);
-let career=read("lifeverse_career_station",null);
-let projects=read("lifeverse_project_island",[]);
-let sessions=Number(localStorage.getItem("lifeverse_focus_sessions")||0);
-let activity=read("lifeverse_activity_days",[]);
-let mode="study",remaining=1500,interval=null;
+const $ = id => document.getElementById(id);
 
-function saveTasks(){localStorage.setItem("lifeverse_smart_study_tasks",JSON.stringify(tasks))}
-function saveSkills(){localStorage.setItem("lifeverse_skill_galaxy",JSON.stringify(skills))}
-function markActivity(){
-let today=new Date().toLocaleDateString("en-CA");
-if(!activity.includes(today)){activity.push(today);localStorage.setItem("lifeverse_activity_days",JSON.stringify(activity))}
-renderAchievements();
+function load(key, fallback){
+ try{return JSON.parse(localStorage.getItem(key)) ?? fallback}
+ catch(e){return fallback}
+}
+function save(key,data){
+ localStorage.setItem(key,JSON.stringify(data));
 }
 
-function addTask(){
-let title=$("taskTitle").value.trim(),subject=$("taskSubject").value.trim();
-if(!title||!subject){alert("Enter task and subject.");return}
-tasks.push({title,subject,priority:$("taskPriority").value,deadline:$("taskDeadline").value,done:false});
-saveTasks();renderTasks();$("taskTitle").value="";$("taskSubject").value="";
+let tasks=load("lv_tasks",[]);
+let skills=load("lv_skills",[]);
+let projects=load("lv_projects",[]);
+let career=load("lv_career",null);
+let sessions=load("lv_sessions",0);
+
+function makeButton(label,action){
+ const b=document.createElement("button");
+ b.textContent=label;
+ b.addEventListener("click",action);
+ return b;
 }
+
 function renderTasks(){
-$("taskList").innerHTML="";
-tasks.forEach((t,i)=>{
-let d=document.createElement("div");d.className="item";
-let b=document.createElement("b");b.textContent=(t.done?"✅ ":"📖 ")+t.title;
-let p=document.createElement("p");p.className="small";p.textContent=t.subject+" | "+t.priority+" | "+(t.deadline||"No deadline");
-let done=document.createElement("button");done.textContent=t.done?"Undo":"Done";
-done.onclick=()=>{tasks[i].done=!tasks[i].done;saveTasks();if(tasks[i].done)markActivity();renderTasks();renderAchievements()};
-let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{tasks.splice(i,1);saveTasks();renderTasks();renderAchievements()};
-d.append(b,p,done,del);$("taskList").appendChild(d);
+ const list=$("taskList");
+ list.replaceChildren();
+ tasks.forEach((t,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent=(t.done?"✅ ":"📖 ")+t.title;
+  const info=document.createElement("p");
+  info.className="small";
+  info.textContent=t.subject+" | "+t.priority+" | "+(t.date||"No deadline");
+  div.append(title,info);
+  div.append(makeButton(t.done?"Undo":"Complete",()=>{
+   tasks[i].done=!tasks[i].done;
+   save("lv_tasks",tasks);renderAll();
+  }));
+  div.append(makeButton("Delete",()=>{
+   tasks.splice(i,1);save("lv_tasks",tasks);renderAll();
+  }));
+  list.append(div);
+ });
+}
+
+$("addTask").addEventListener("click",()=>{
+ const title=$("taskTitle").value.trim();
+ if(!title){alert("Please enter a task name.");return}
+ tasks.push({
+  title,
+  subject:$("taskSubject").value.trim()||"General",
+  priority:$("taskPriority").value,
+  date:$("taskDate").value,
+  done:false
+ });
+ save("lv_tasks",tasks);
+ $("taskTitle").value="";
+ $("taskSubject").value="";
+ $("taskDate").value="";
+ renderAll();
 });
-$("totalTasks").textContent=tasks.length;
-$("completedTasks").textContent=tasks.filter(t=>t.done).length;
-}
-function makePlan(){
-let pending=tasks.filter(t=>!t.done).sort((a,b)=>({High:1,Medium:2,Low:3}[a.priority]-{High:1,Medium:2,Low:3}[b.priority]));
-$("plan").innerHTML="<h3>✨ Suggested Study Plan</h3>";
-if(!pending.length){$("plan").textContent="No pending tasks. Add a task first.";return}
-pending.forEach((t,i)=>{let p=document.createElement("p");p.textContent=(i+1)+". "+t.title+" ("+t.subject+") - 45 min";$("plan").appendChild(p)});
-let note=document.createElement("p");note.className="small";note.textContent="Take a 10-minute break after each session.";$("plan").appendChild(note);
-}
-function addSkill(){
-let name=$("skillName").value.trim(),raw=$("skillProgress").value,progress=Number(raw);
-if(!name||raw===""||progress<0||progress>100){alert("Enter skill name and progress from 0 to 100.");return}
-skills.push({name,category:$("skillCategory").value,level:$("skillLevel").value,progress});
-saveSkills();renderSkills();renderAchievements();$("skillName").value="";$("skillProgress").value="";
-}
+
 function renderSkills(){
-$("skillList").innerHTML="";
-skills.forEach((s,i)=>{
-let d=document.createElement("div");d.className="item";
-let b=document.createElement("b");b.textContent=s.name;
-let p=document.createElement("p");p.className="small";p.textContent=s.category+" | "+s.level+" | "+s.progress+"%";
-let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("div");fill.className="fill";fill.style.width=s.progress+"%";bar.appendChild(fill);
-let plus=document.createElement("button");plus.textContent="+10%";plus.onclick=()=>{s.progress=Math.min(100,s.progress+10);saveSkills();renderSkills();renderAchievements()};
-let level=document.createElement("button");level.textContent="Change Level";level.onclick=()=>{s.level=({Beginner:"Intermediate",Intermediate:"Advanced",Advanced:"Beginner"})[s.level];saveSkills();renderSkills();renderAchievements()};
-let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{skills.splice(i,1);saveSkills();renderSkills();renderAchievements()};
-d.append(b,p,bar,plus,level,del);$("skillList").appendChild(d);
+ const list=$("skillList");
+ list.replaceChildren();
+ skills.forEach((s,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const name=document.createElement("strong");
+  name.textContent="💡 "+s.name+" — "+s.level;
+  div.append(name);
+  div.append(makeButton("Change Level",()=>{
+   const levels=["Beginner","Intermediate","Advanced"];
+   s.level=levels[(levels.indexOf(s.level)+1)%3];
+   save("lv_skills",skills);renderAll();
+  }));
+  div.append(makeButton("Delete",()=>{
+   skills.splice(i,1);save("lv_skills",skills);renderAll();
+  }));
+  list.append(div);
+ });
+}
+$("addSkill").addEventListener("click",()=>{
+ const name=$("skillName").value.trim();
+ if(!name){alert("Please enter a skill name.");return}
+ skills.push({name,level:$("skillLevel").value});
+ save("lv_skills",skills);
+ $("skillName").value="";
+ renderAll();
 });
-$("skillCount").textContent=skills.length;
-}
-function saveCareer(){
-let goal=$("careerGoal").value.trim(),job=$("careerJob").value,raw=$("careerProgress").value,progress=Number(raw);
-if(!goal||!job||raw===""||progress<0||progress>100){alert("Enter career goal, target job and progress from 0 to 100.");return}
-career={goal,job,company:$("careerCompany").value.trim(),skills:$("careerSkills").value.trim(),deadline:$("careerDeadline").value,progress};
-localStorage.setItem("lifeverse_career_station",JSON.stringify(career));renderCareer();alert("Career Goal Saved!");
-}
-function renderCareer(){
-$("careerDisplay").innerHTML="";if(!career)return;
-let d=document.createElement("div");d.className="item";
-let h=document.createElement("h3");h.textContent="🎯 "+career.goal;
-let p=document.createElement("p");p.className="small";p.textContent="Target: "+career.job+" | Company: "+(career.company||"Not added");
-let s=document.createElement("p");s.textContent="Skills: "+(career.skills||"Not added");
-let date=document.createElement("p");date.className="small";date.textContent="Target Date: "+(career.deadline||"Not set");
-let pr=document.createElement("p");pr.textContent="Progress: "+career.progress+"%";
-let bar=document.createElement("div");bar.className="bar";let fill=document.createElement("div");fill.className="fill";fill.style.width=career.progress+"%";bar.appendChild(fill);
-let edit=document.createElement("button");edit.textContent="Edit Goal";edit.onclick=()=>{$("careerGoal").value=career.goal;$("careerJob").value=career.job;$("careerCompany").value=career.company;$("careerSkills").value=career.skills;$("careerDeadline").value=career.deadline;$("careerProgress").value=career.progress};
-let del=document.createElement("button");del.textContent="Delete Goal";del.onclick=()=>{if(confirm("Delete career goal?")){career=null;localStorage.removeItem("lifeverse_career_station");renderCareer()}};
-d.append(h,p,s,date,pr,bar,edit,del);$("careerDisplay").appendChild(d);
-}
-function validUrl(value){try{let u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch(e){return false}}
-function saveProjects(){localStorage.setItem("lifeverse_project_island",JSON.stringify(projects))}
-function addProject(){
-let name=$("projectName").value.trim(),description=$("projectDescription").value.trim(),tech=$("projectTech").value.trim(),github=$("projectGithub").value.trim(),live=$("projectLive").value.trim();
-if(!name||!description||!tech||!github){alert("Enter project name, description, technology and GitHub link.");return}
-if(!validUrl(github)||(live&&!validUrl(live))){alert("Enter valid web links.");return}
-projects.push({name,description,tech,github,live,status:$("projectStatus").value});
-saveProjects();renderProjects();renderAchievements();
-$("projectName").value="";$("projectDescription").value="";$("projectTech").value="";$("projectGithub").value="";$("projectLive").value="";
-}
+
 function renderProjects(){
-$("projectList").innerHTML="";
-projects.forEach((p,i)=>{
-let d=document.createElement("div");d.className="item";
-let h=document.createElement("h3");h.textContent="🏝️ "+p.name;
-let desc=document.createElement("p");desc.textContent=p.description;
-let tech=document.createElement("p");tech.className="small";tech.textContent="Technology: "+p.tech;
-let status=document.createElement("p");status.textContent="Status: "+p.status;
-let gh=document.createElement("p");let ga=document.createElement("a");ga.href=p.github;ga.target="_blank";ga.rel="noopener noreferrer";ga.textContent="Open GitHub Repository";gh.appendChild(ga);
-d.append(h,desc,tech,status,gh);
-if(p.live){let lp=document.createElement("p");let a=document.createElement("a");a.href=p.live;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open Live Website";lp.appendChild(a);d.appendChild(lp)}
-let edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editProject(i);
-let del=document.createElement("button");del.textContent="Delete";del.onclick=()=>{if(confirm("Delete project?")){projects.splice(i,1);saveProjects();renderProjects();renderAchievements()}};
-d.append(edit,del);$("projectList").appendChild(d);
+ const list=$("projectList");
+ list.replaceChildren();
+ projects.forEach((p,i)=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const name=document.createElement("strong");
+  name.textContent="🏝️ "+p.name;
+  const desc=document.createElement("p");
+  desc.textContent=p.description;
+  const details=document.createElement("p");
+  details.className="small";
+  details.textContent=p.tech+" | "+p.status;
+  div.append(name,desc,details);
+  if(p.link){
+   try{
+    const url=new URL(p.link);
+    if(url.protocol==="https:"||url.protocol==="http:"){
+     const a=document.createElement("a");
+     a.href=url.href;a.target="_blank";a.rel="noopener";
+     a.textContent="Open Project Link";
+     a.style.color="#c7b5ff";
+     div.append(a);
+    }
+   }catch(e){}
+  }
+  div.append(makeButton("Delete",()=>{
+   projects.splice(i,1);save("lv_projects",projects);renderAll();
+  }));
+  list.append(div);
+ });
+}
+$("addProject").addEventListener("click",()=>{
+ const name=$("projectName").value.trim();
+ if(!name){alert("Please enter a project name.");return}
+ projects.push({
+  name,
+  description:$("projectDescription").value.trim(),
+  tech:$("projectTech").value.trim(),
+  link:$("projectLink").value.trim(),
+  status:$("projectStatus").value
+ });
+ save("lv_projects",projects);
+ $("projectName").value="";
+ $("projectDescription").value="";
+ $("projectTech").value="";
+ $("projectLink").value="";
+ renderAll();
 });
-}
-function editProject(i){
-let p=projects[i],name=prompt("Project Name:",p.name);if(name===null)return;
-let description=prompt("Description:",p.description);if(description===null)return;
-let tech=prompt("Technologies:",p.tech);if(tech===null)return;
-let github=prompt("GitHub URL:",p.github);if(github===null)return;
-let live=prompt("Live URL:",p.live);if(live===null)return;
-let status=prompt("Status: Planning, In Progress, Completed",p.status);if(status===null)return;
-if(!name.trim()||!description.trim()||!tech.trim()||!validUrl(github.trim())||(live.trim()&&!validUrl(live.trim()))||!["Planning","In Progress","Completed"].includes(status.trim())){alert("Invalid details.");return}
-projects[i]={name:name.trim(),description:description.trim(),tech:tech.trim(),github:github.trim(),live:live.trim(),status:status.trim()};
-saveProjects();renderProjects();renderAchievements();
-}
 
-/* Focus Timer */
-function updateClock(){
-$("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
-$("sessionCount").textContent=sessions;
+function renderCareer(){
+ const result=$("careerResult");
+ result.replaceChildren();
+ if(!career)return;
+ const title=document.createElement("h3");
+ title.textContent="🎯 "+career.goal;
+ const info=document.createElement("p");
+ info.textContent="Target: "+career.job+" | Dream Company: "+career.company;
+ const skillsText=document.createElement("p");
+ skillsText.textContent="Required Skills: "+career.skills;
+ const progress=document.createElement("p");
+ progress.textContent="Progress: "+career.progress+"%";
+ result.append(title,info,skillsText,progress);
+ result.append(makeButton("Delete Goal",()=>{
+  career=null;save("lv_career",career);renderAll();
+ }));
 }
-function setMode(m){
-pauseTimer();mode=m;remaining=m==="study"?1500:300;
-$("timerMode").textContent=m==="study"?"📚 Study Session":"☕ Break Time";
-$("timerMessage").textContent=m==="study"?"Ready for focused study?":"Enjoy your break!";
-updateClock();
-}
-function startTimer(){
-if(interval!==null)return;
-$("timerMessage").textContent="Stay focused. You can do it! 💜";
-interval=setInterval(()=>{
-remaining--;updateClock();
-if(remaining<=0){
-clearInterval(interval);interval=null;
-if(mode==="study"){
-sessions++;localStorage.setItem("lifeverse_focus_sessions",String(sessions));
-markActivity();$("timerMessage").textContent="🎉 Study session completed! Take a break.";
-setMode("break");
-}else{
-$("timerMessage").textContent="Break completed! Ready to study?";
-setMode("study");
-}
-renderAchievements();
-}
-},1000);
-}
-function pauseTimer(){if(interval!==null){clearInterval(interval);interval=null;}$("timerMessage").textContent="Timer paused."}
-function resetTimer(){pauseTimer();remaining=mode==="study"?1500:300;$("timerMessage").textContent="Timer reset.";updateClock()}
+$("saveCareer").addEventListener("click",()=>{
+ const goal=$("careerGoal").value.trim();
+ if(!goal){alert("Please enter your career goal.");return}
+ career={
+  goal,
+  job:$("careerJob").value.trim(),
+  company:$("careerCompany").value.trim(),
+  skills:$("careerSkills").value.trim(),
+  progress:Math.max(0,Math.min(100,Number($("careerProgress").value)||0))
+ };
+ save("lv_career",career);
+ renderAll();
+ alert("Career goal saved!");
+});
 
-/* Achievement Space */
-const badgeData=[
-{id:"first_task",name:"First Step",emoji:"🌱",desc:"Complete your first study task.",points:20,check:()=>tasks.filter(t=>t.done).length>=1},
-{id:"task_master",name:"Task Master",emoji:"📚",desc:"Complete 10 study tasks.",points:50,check:()=>tasks.filter(t=>t.done).length>=10},
-{id:"skill_starter",name:"Skill Starter",emoji:"💡",desc:"Add your first skill.",points:20,check:()=>skills.length>=1},
-{id:"skill_expert",name:"Skill Explorer",emoji:"🚀",desc:"Add 5 different skills.",points:50,check:()=>skills.length>=5},
-{id:"project_builder",name:"Project Builder",emoji:"🏝️",desc:"Add your first project.",points:30,check:()=>projects.length>=1},
-{id:"focus_hero",name:"Focus Hero",emoji:"⏱️",desc:"Complete 5 focus sessions.",points:50,check:()=>sessions>=5},
-{id:"focus_legend",name:"Focus Legend",emoji:"🔥",desc:"Complete 20 focus sessions.",points:100,check:()=>sessions>=20},
-{id:"career_planner",name:"Career Planner",emoji:"🎯",desc:"Save a career goal.",points:30,check:()=>!!career}
-];
+let remaining=1500;
+let timer=null;
+let mode="study";
+function showTimer(){
+ const min=Math.floor(remaining/60);
+ const sec=remaining%60;
+ $("timerDisplay").textContent=String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+function stopTimer(){
+ if(timer){clearInterval(timer);timer=null}
+}
+function setMode(next){
+ stopTimer();
+ mode=next;
+ remaining=mode==="study"?1500:300;
+ showTimer();
+}
+$("studyMode").addEventListener("click",()=>setMode("study"));
+$("breakMode").addEventListener("click",()=>setMode("break"));
+$("startTimer").addEventListener("click",()=>{
+ if(timer)return;
+ timer=setInterval(()=>{
+  remaining--;
+  if(remaining<=0){
+   stopTimer();
+   remaining=0;
+   if(mode==="study"){
+    sessions++;
+    save("lv_sessions",sessions);
+    alert("Focus session completed! Great work!");
+   }else{
+    alert("Break completed. Ready to study?");
+   }
+   renderAll();
+  }
+  showTimer();
+ },1000);
+});
+$("pauseTimer").addEventListener("click",stopTimer);
+$("resetTimer").addEventListener("click",()=>{
+ stopTimer();remaining=mode==="study"?1500:300;showTimer();
+});
+
 function renderAchievements(){
-let earned=badgeData.filter(b=>b.check());
-let points=earned.reduce((sum,b)=>sum+b.points,0);
-let level=points>=200?"Legend":points>=100?"Achiever":points>=50?"Explorer":"Starter";
-$("points").textContent=points;
-$("unlocked").textContent=earned.length;
-$("level").textContent=level;
-$("achievementProgress").style.width=(earned.length/badgeData.length*100)+"%";
-$("progressText").textContent=earned.length+" of "+badgeData.length+" badges unlocked.";
-$("badgeList").innerHTML="";
-badgeData.forEach(b=>{
-let isEarned=b.check(),d=document.createElement("div");
-d.className="badge-card"+(isEarned?"":" locked");
-let emoji=document.createElement("div");emoji.className="emoji";emoji.textContent=b.emoji;
-let name=document.createElement("b");name.textContent=b.name;
-let desc=document.createElement("p");desc.className="small";desc.textContent=b.desc;
-let reward=document.createElement("p");reward.textContent=isEarned?"✅ Unlocked • "+b.points+" points":"🔒 Locked • "+b.points+" points";
-d.append(emoji,name,desc,reward);$("badgeList").appendChild(d);
-});
-let dates=[...new Set(activity)].sort();
-let streak=0;
-if(dates.length){
-let today=new Date();today.setHours(0,0,0,0);
-let checkDate=new Date(today);
-let last=new Date(dates[dates.length-1]+"T00:00:00");
-let diff=Math.round((today-last)/86400000);
-if(diff<=1){
-for(let i=dates.length-1;i>=0;i--){
-let expected=new Date(checkDate);expected.setDate(expected.getDate()-streak);
-if(dates[i]===expected.toLocaleDateString("en-CA"))streak++;
-else if(new Date(dates[i]+"T00:00:
+ const badges=[];
+ if(tasks.some(t=>t.done))badges.push(["🌱 First Step",20]);
+ if(tasks.filter(t=>t.done).length>=10)badges.push(["📚 Task Master",50]);
+ if(skills.length>=1)badges.push(["💡 Skill Starter",20]);
+ if(skills.length>=5)badges.push(["🚀 Skill Explorer",50]);
+ if(projects.length>=1)badges.push(["🏝️ Project Builder",30]);
+ if(sessions>=5)badges.push(["⏱️ Focus Hero",50]);
+ if(sessions>=20)badges.push(["🔥 Focus Legend",100]);
+ if(career)badges.push(["🎯 Career Planner",30]);
+
+ $("points").textContent=badges.reduce((sum,b)=>sum+b[1],0);
+ $("badgeCount").textContent=badges.length;
+ const list=$("badgeList");
+ list.replaceChildren();
+ const all=[
+ ["🌱 First Step",tasks.some(t=>t.done)],
+ ["📚 Task Master",tasks.filter(t=>t.done).length>=10],
+ ["💡 Skill Starter",skills.length>=1],
+ ["🚀 Skill Explorer",skills.length>=5],
+ ["🏝️ Project Builder",projects.length>=1],
+ ["⏱️ Focus Hero",sessions>=5],
+ ["🔥 Focus Legend",sessions>=20],
+ ["🎯 Career Planner",!!career]
+ ];
+ all.forEach(b=>{
+  const span=document.createElement("span");
+  span.className="badge"+(b[1]?"":" locked");
+  span.textContent=b[0]+(b[1]?" ✓":" 🔒");
+  list.append(span);
+ });
+}
+
+function renderAll(){
+ renderTasks();
+ renderSkills();
+ renderProjects();
+ renderCareer();
+ renderAchievements();
+
+ const done=tasks.filter(t=>t.done).length;
+ $("totalTasks").textContent=tasks.length;
+ $("doneTasks").textContent=done;
+ $("skillCount").textContent=skills.length;
+ $("projectCount").textContent=projects.length;
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;
+ $("studyProgress").style.width=percent+"%";
+ $("progressText").textContent=percent+"% completed";
+ $("focusCount").textContent=sessions;
+}
+
+renderAll();
+showTimer();
+</script>
+</body>
+</html>
