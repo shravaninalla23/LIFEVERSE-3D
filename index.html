@@ -4,345 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIFEVERSE 3D - Student Universe</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<title>LIFEVERSE 3D | Smart Study Planner</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#070718;color:white;font-family:Arial,sans-serif;min-height:100vh}
-#space{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4}
-#space canvas{display:block}
-.app{position:relative;z-index:1;max-width:1100px;margin:auto;padding:18px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#d5b5ff}
-.logo span{color:#9060ff}
-.tag{font-size:10px;color:#aaa;margin-top:5px;letter-spacing:1px}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
-button{border:0;border-radius:10px;padding:11px 15px;background:#7744ca;color:white;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
-button:hover{background:#9564ed}
-.secondary{background:#28203e;border:1px solid #65458e}
-input,select{width:100%;padding:13px;margin:8px 0 13px;background:#09091b;border:1px solid #514174;border-radius:10px;color:white;font-size:14px}
-label{font-size:13px;color:#c8b8e8}
-.hero,.panel,.stat,.module{background:#111126ed;border:1px solid #392b59;border-radius:17px;padding:18px}
-.hero{background:linear-gradient(120deg,#28134ddd,#11152ddd);margin-bottom:17px}
-.hero h1{font-size:clamp(25px,5vw,38px);margin-bottom:9px}
-.hero p,.panel p{color:#bbb2d1;font-size:13px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
-.stat strong{display:block;font-size:25px;color:#c5a0ff;margin-bottom:5px}
-.stat small{color:#aaa}
-.section-title{font-size:19px;margin:23px 0 13px}
-.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.module{text-align:left;color:white;min-height:115px;cursor:pointer}
-.module .emoji{font-size:27px;display:block;margin-bottom:9px}
-.module b{display:block;margin-bottom:6px}
-.module small{color:#aaa;line-height:1.4}
-.panel{margin-top:18px;min-height:180px}
-.panel h2{font-size:21px;color:#d5baff;margin-bottom:10px}
-.item{padding:12px;background:#1a1730;border-radius:10px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
-.item button{margin:0;padding:7px 10px}
-.done{text-decoration:line-through;color:#888}
-.progress{height:8px;background:#302744;border-radius:20px;margin:9px 0;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#7445d2,#c18aff)}
-.timer{font-size:48px;color:#d3b2ff;margin:15px 0}
-.profile-card{display:flex;align-items:center;gap:15px;margin:10px 0 18px}
-.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#8549db,#31205c);display:grid;place-items:center;font-size:30px}
-.profile-card h3{font-size:20px;color:#e0caff}
-.profile-card p{font-size:12px;color:#aaa}
-footer{text-align:center;color:#817899;font-size:11px;padding:25px}
-@media(max-width:650px){
- .app{padding:12px}
- .modules{grid-template-columns:repeat(2,1fr);gap:8px}
- .module{padding:12px;min-height:120px}
- .stats{gap:6px}
- .stat{padding:11px}
- .stat strong{font-size:21px}
+body{font-family:Arial,sans-serif;background:#080b1c;color:white;min-height:100vh}
+header{padding:25px 6%;background:#10152d;border-bottom:1px solid #393d70}
+header h1{font-size:28px;color:#a78bfa}
+header p{color:#aab0d0;margin-top:7px}
+main{max-width:1050px;margin:auto;padding:25px 16px}
+.hero{text-align:center;padding:30px 10px}
+.hero h2{font-size:30px;color:#c4b5fd}
+.hero p{color:#b7bfdc;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat,.panel{background:#141a35;border:1px solid #303960;border-radius:16px;padding:18px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:26px;color:#a78bfa}
+.stat span{font-size:12px;color:#b8c1df}
+.panel{margin-top:18px}
+.panel h3{margin-bottom:16px;color:#c4b5fd}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{width:100%;padding:13px;border:1px solid #454c78;border-radius:9px;background:#0b1025;color:white}
+input::placeholder{color:#929bbd}
+button{border:0;border-radius:9px;padding:13px;background:#8062e9;color:white;font-weight:bold;cursor:pointer}
+.add{grid-column:1/-1}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.filters button{background:#252e52;padding:9px 14px}
+.filters button.active{background:#8062e9}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#0d1430;border:1px solid #303960;border-radius:12px;margin-top:10px}
+.task-info{min-width:0}
+.task-info strong{display:block;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#aab5d5;margin-top:6px}
+.completed strong{text-decoration:line-through;color:#8992b2}
+.actions{display:flex;gap:7px;flex-shrink:0}
+.actions button{padding:9px}
+.delete{background:#9e405e}
+.empty{text-align:center;color:#929bbd;padding:25px}
+.progress{height:12px;background:#303858;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#8062e9,#35d4c1);transition:.3s}
+footer{text-align:center;padding:25px;color:#858eaf;font-size:12px}
+@media(max-width:550px){
+header h1{font-size:23px}
+.hero h2{font-size:24px}
+.stats{gap:7px}
+.stat{padding:13px 5px}
+.stat strong{font-size:22px}
+form{grid-template-columns:1fr}
+.add{grid-column:auto}
+.task{align-items:flex-start}
 }
 </style>
 </head>
 <body>
-<div id="space"></div>
-<div class="app">
 <header>
- <div>
-  <div class="logo">LIFE<span>VERSE</span> 3D</div>
-  <div class="tag">YOUR STUDENT LIFE. YOUR DIGITAL UNIVERSE.</div>
- </div>
- <div style="color:#c6a7ff;font-size:12px">● UNIVERSE ONLINE</div>
+<h1>🌌 LIFEVERSE 3D</h1>
+<p>Your Student Life. Your Digital Universe.</p>
 </header>
 
-<nav>
- <button onclick="showHome()">🏠 Home</button>
- <button class="secondary" onclick="openProfile()">👤 My Profile</button>
- <button class="secondary" onclick="editProfile()">✏️ Edit Profile</button>
-</nav>
+<main>
+<section class="hero">
+<h2>✨ Smart AI Study Planner</h2>
+<p>Plan your learning. Track your progress. Achieve your goals.</p>
+</section>
 
-<main id="main"></main>
+<section class="stats">
+<div class="stat"><strong id="total">0</strong><span>Total Tasks</span></div>
+<div class="stat"><strong id="done">0</strong><span>Completed</span></div>
+<div class="stat"><strong id="pending">0</strong><span>Pending</span></div>
+</section>
 
-<footer>LIFEVERSE 3D • EXPLORE. LEARN. CREATE. ACHIEVE.</footer>
+<section class="panel">
+<h3>📊 Study Progress</h3>
+<div id="percent">0% completed</div>
+<div class="progress"><div id="bar"></div></div>
+</section>
+
+<section class="panel">
+<h3>➕ Add Study Task</h3>
+<form id="taskForm">
+<input id="taskTitle" placeholder="Enter study task" required maxlength="100">
+<select id="subject" required>
+<option value="">Select Subject</option>
+<option>Python</option>
+<option>Data Structures</option>
+<option>Mathematics</option>
+<option>DBMS</option>
+<option>Computer Networks</option>
+<option>Other</option>
+</select>
+<select id="priority">
+<option value="Low">Low Priority</option>
+<option value="Medium" selected>Medium Priority</option>
+<option value="High">High Priority</option>
+</select>
+<input type="date" id="deadline">
+<button class="add" type="submit">Add Study Task +</button>
+</form>
+</section>
+
+<section class="panel">
+<h3>📚 My Study Tasks</h3>
+<div class="filters">
+<button type="button" class="active" data-filter="All">All</button>
+<button type="button" data-filter="Pending">Pending</button>
+<button type="button" data-filter="Completed">Completed</button>
 </div>
+<div id="taskList"></div>
+</section>
+</main>
+
+<footer>© 2026 LIFEVERSE 3D • Built for Student Success 🚀</footer>
 
 <script>
-const read=(key,def)=>{
- try{return JSON.parse(localStorage.getItem(key))??def}
- catch(e){return def}
+const KEY="lifeverse_smart_study_tasks";
+let tasks=JSON.parse(localStorage.getItem(KEY)||"[]");
+let currentFilter="All";
+
+const $=id=>document.getElementById(id);
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(tasks));
+render();
+}
+
+function render(){
+const total=tasks.length;
+const done=tasks.filter(t=>t.completed).length;
+const pending=total-done;
+const percent=total?Math.round(done/total*100):0;
+
+$("total").textContent=total;
+$("done").textContent=done;
+$("pending").textContent=pending;
+$("percent").textContent=percent+"% completed";
+$("bar").style.width=percent+"%";
+
+const visible=tasks.filter(t=>
+currentFilter==="All" ||
+(currentFilter==="Pending"&&!t.completed) ||
+(currentFilter==="Completed"&&t.completed)
+);
+
+$("taskList").innerHTML="";
+
+if(!visible.length){
+$("taskList").innerHTML='<div class="empty">No tasks here. Add your first study task! ✨</div>';
+return;
+}
+
+visible.forEach(task=>{
+const item=document.createElement("div");
+item.className="task"+(task.completed?" completed":"");
+
+const info=document.createElement("div");
+info.className="task-info";
+
+const title=document.createElement("strong");
+title.textContent=task.title;
+
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=task.subject+" • "+task.priority+" Priority"+(task.deadline?" • Due: "+task.deadline:"");
+
+info.append(title,meta);
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const toggle=document.createElement("button");
+toggle.textContent=task.completed?"Undo":"Done";
+toggle.onclick=()=>{
+task.completed=!task.completed;
+save();
 };
-let profile=read("lv_profile",null);
-let tasks=read("lv_tasks",[]);
-let projects=read("lv_projects",[]);
-let skills=read("lv_skills",[]);
-let goals=read("lv_career",[]);
-let seconds=1500,timer=null;
 
-function save(key,value){
- localStorage.setItem(key,JSON.stringify(value));
+const remove=document.createElement("button");
+remove.textContent="✕";
+remove.className="delete";
+remove.setAttribute("aria-label","Delete task");
+remove.onclick=()=>{
+if(confirm("Delete this task?")){
+tasks=tasks.filter(t=>t.id!==task.id);
+save();
 }
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function showHome(){
- const main=document.getElementById("main");
- const name=profile?.name||"Explorer";
- main.innerHTML=`
- <section class="hero">
- <h1>Welcome, ${safe(name)}! 🌌</h1>
- <p>Your digital student universe is ready. Learn new skills, manage projects and build your future.</p>
- </section>
- <div class="stats">
- <div class="stat"><strong>${tasks.length}</strong><small>Study Tasks</small></div>
- <div class="stat"><strong>${projects.length}</strong><small>Projects</small></div>
- <div class="stat"><strong>${tasks.filter(t=>t.done).length+goals.filter(g=>g.done).length}</strong><small>Achievements</small></div>
- </div>
- <h2 class="section-title">Explore Your Universe ✨</h2>
- <div class="modules">
- <button class="module" onclick="openModule('study')"><span class="emoji">📚</span><b>Study Planet</b><small>Manage study tasks</small></button>
- <button class="module" onclick="openModule('skills')"><span class="emoji">🚀</span><b>Skill Galaxy</b><small>Track your skills</small></button>
- <button class="module" onclick="openModule('projects')"><span class="emoji">💻</span><b>Project Island</b><small>Manage projects</small></button>
- <button class="module" onclick="openModule('career')"><span class="emoji">🎯</span><b>Career Station</b><small>Build career goals</small></button>
- <button class="module" onclick="openModule('focus')"><span class="emoji">⏱️</span><b>Focus Zone</b><small>Use a study timer</small></button>
- <button class="module" onclick="openModule('achievements')"><span class="emoji">🏆</span><b>Achievement Space</b><small>View your progress</small></button>
- </div>
- <section class="panel">
- <h2>🌟 Your Student Universe</h2>
- <p>Explore your modules and make progress every day.</p>
- <button onclick="openProfile()">View My Profile</button>
- </section>`;
+};
+
+actions.append(toggle,remove);
+item.append(info,actions);
+$("taskList").append(item);
+});
 }
 
-function registerForm(){
- document.getElementById("main").innerHTML=`
- <section class="panel">
- <h2>👤 Create Your Student Profile</h2>
- <p>Enter your details to personalize your LIFEVERSE experience.</p>
- <form onsubmit="saveProfile(event)">
- <label>Full Name</label>
- <input id="pname" required placeholder="Enter your name">
- <label>Email Address</label>
- <input id="pemail" type="email" required placeholder="Enter your email">
- <label>College Name</label>
- <input id="college" placeholder="Enter your college name">
- <label>Branch</label>
- <select id="branch">
- <option value="Computer Science">Computer Science</option>
- <option value="Information Technology">Information Technology</option>
- <option value="AI & Machine Learning">AI & Machine Learning</option>
- <option value="Other">Other</option>
- </select>
- <label>Current Year</label>
- <select id="year">
- <option>1st Year</option><option>2nd Year</option>
- <option>3rd Year</option><option>4th Year</option>
- </select>
- <button type="submit">Save My Profile</button>
- </form>
- </section>`;
- if(profile){
- document.getElementById("pname").value=profile.name||"";
- document.getElementById("pemail").value=profile.email||"";
- document.getElementById("college").value=profile.college||"";
- document.getElementById("branch").value=profile.branch||"Computer Science";
- document.getElementById("year").value=profile.year||"2nd Year";
- }
-}
-function saveProfile(e){
- e.preventDefault();
- profile={
- name:document.getElementById("pname").value.trim(),
- email:document.getElementById("pemail").value.trim(),
- college:document.getElementById("college").value.trim(),
- branch:document.getElementById("branch").value,
- year:document.getElementById("year").value
- };
- save("lv_profile",profile);
- showHome();
-}
-function openProfile(){
- if(!profile){registerForm();return}
- document.getElementById("main").innerHTML=`
- <section class="panel">
- <h2>👤 My Student Profile</h2>
- <div class="profile-card">
- <div class="avatar">👩‍🎓</div>
- <div><h3>${safe(profile.name)}</h3><p>${safe(profile.email)}</p></div>
- </div>
- <p><b>College:</b> ${safe(profile.college||"Not added")}</p>
- <p><b>Branch:</b> ${safe(profile.branch)}</p>
- <p><b>Year:</b> ${safe(profile.year)}</p>
- <button onclick="editProfile()">Edit Profile</button>
- </section>`;
-}
-function editProfile(){registerForm()}
+$("taskForm").addEventListener("submit",e=>{
+e.preventDefault();
 
-function openModule(n){
- const main=document.getElementById("main");
- if(n==="study"){
- main.innerHTML=`<section class="panel"><h2>📚 Study Planet</h2><p>Add and complete your study tasks.</p><input id="taskInput" placeholder="Enter study task"><button onclick="addTask()">+ Add Task</button><div id="taskList"></div></section>`;
- renderTasks();
- }
- if(n==="skills"){
- main.innerHTML=`<section class="panel"><h2>🚀 Skill Galaxy</h2><p>Track your learning progress.</p><input id="skillInput" placeholder="Example: Python"><button onclick="addSkill()">+ Add Skill</button><div id="skillList"></div></section>`;
- renderSkills();
- }
- if(n==="projects"){
- main.innerHTML=`<section class="panel"><h2>💻 Project Island</h2><p>Save your project names and links.</p><input id="projectInput" placeholder="Project name"><input id="projectLink" placeholder="GitHub URL (optional)"><button onclick="addProject()">+ Add Project</button><div id="projectList"></div></section>`;
- renderProjects();
- }
- if(n==="career"){
- main.innerHTML=`<section class="panel"><h2>🎯 Career Station</h2><p>Create your career roadmap goals.</p><input id="goalInput" placeholder="Example: Learn DSA"><button onclick="addGoal()">+ Add Goal</button><div id="goalList"></div></section>`;
- renderGoals();
- }
- if(n==="focus"){
- main.innerHTML=`<section class="panel"><h2>⏱️ Focus Zone</h2><p>Concentrate on one task for 25 minutes.</p><div class="timer" id="timerDisplay">25:00</div><button onclick="startTimer()">Start</button><button class="secondary" onclick="pauseTimer()">Pause</button><button class="secondary" onclick="resetTimer()">Reset</button><p id="timerMessage">Ready when you are.</p></section>`;
- showTimer();
- }
- if(n==="achievements"){
- main.innerHTML=`<section class="panel"><h2>🏆 Achievement Space</h2><p>Completed study tasks: ${tasks.filter(t=>t.done).length}</p><p>Completed career goals: ${goals.filter(g=>g.done).length}</p><p>Projects added: ${projects.length}</p><p>Skills tracked: ${skills.length}</p></section>`;
- }
-}
-function addTask(){
- const e=document.getElementById("taskInput");
- if(!e.value.trim())return;
- tasks.push({name:e.value.trim(),done:false});
- save("lv_tasks",tasks);renderTasks();
-}
-function renderTasks(){
- const el=document.getElementById("taskList");
- el.innerHTML=tasks.map((t,i)=>`<div class="item"><span class="${t.done?'done':''}">${safe(t.name)}</span><span><button onclick="toggleTask(${i})">${t.done?'Undo':'Done'}</button><button class="secondary" onclick="removeTask(${i})">×</button></span></div>`).join("")||"<p>No tasks yet.</p>";
-}
-function toggleTask(i){tasks[i].done=!tasks[i].done;save("lv_tasks",tasks);renderTasks()}
-function removeTask(i){tasks.splice(i,1);save("lv_tasks",tasks);renderTasks()}
-function addSkill(){
- const e=document.getElementById("skillInput");
- if(!e.value.trim())return;
- skills.push({name:e.value.trim(),progress:0});
- save("lv_skills",skills);renderSkills();e.value="";
-}
-function renderSkills(){
- document.getElementById("skillList").innerHTML=skills.map((s,i)=>`<div class="item" style="display:block"><b>${safe(s.name)}</b><div class="progress"><div style="width:${s.progress}%"></div></div><small>${s.progress}% completed</small><br><button onclick="changeSkill(${i})">+10%</button><button class="secondary" onclick="removeSkill(${i})">Remove</button></div>`).join("")||"<p>No skills added yet.</p>";
-}
-function changeSkill(i){skills[i].progress=Math.min(100,skills[i].progress+10);save("lv_skills",skills);renderSkills()}
-function removeSkill(i){skills.splice(i,1);save("lv_skills",skills);renderSkills()}
-function addProject(){
- const name=document.getElementById("projectInput");
- const link=document.getElementById("projectLink");
- if(!name.value.trim())return;
- let url=link.value.trim();
- if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
- projects.push({name:name.value.trim(),link:url});
- save("lv_projects",projects);renderProjects();
-}
-function renderProjects(){
- document.getElementById("projectList").innerHTML=projects.map((p,i)=>`<div class="item"><span><b>${safe(p.name)}</b>${p.link?`<br><a style="color:#c8a5ff" href="${safe(p.link)}" target="_blank" rel="noopener">Open Project ↗</a>`:""}</span><button class="secondary" onclick="removeProject(${i})">Remove</button></div>`).join("")||"<p>No projects added yet.</p>";
-}
-function removeProject(i){projects.splice(i,1);save("lv_projects",projects);renderProjects()}
-function addGoal(){
- const e=document.getElementById("goalInput");
- if(!e.value.trim())return;
- goals.push({name:e.value.trim(),done:false});
- save("lv_career",goals);renderGoals();
-}
-function renderGoals(){
- document.getElementById("goalList").innerHTML=goals.map((g,i)=>`<div class="item"><span class="${g.done?'done':''}">${safe(g.name)}</span><span><button onclick="toggleGoal(${i})">${g.done?'Undo':'Done'}</button><button class="secondary" onclick="removeGoal(${i})">×</button></span></div>`).join("")||"<p>No goals yet.</p>";
-}
-function toggleGoal(i){goals[i].done=!goals[i].done;save("lv_career",goals);renderGoals()}
-function removeGoal(i){goals.splice(i,1);save("lv_career",goals);renderGoals()}
+const title=$("taskTitle").value.trim();
+const subject=$("subject").value;
+if(!title||!subject)return;
 
-function showTimer(){
- const m=Math.floor(seconds/60),s=seconds%60;
- const el=document.getElementById("timerDisplay");
- if(el)el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-}
-function startTimer(){
- if(timer)return;
- document.getElementById("timerMessage").textContent="Focus session running!";
- timer=setInterval(()=>{
- seconds--;showTimer();
- if(seconds<=0){
- pauseTimer();
- document.getElementById("timerMessage").textContent="🎉 Session complete!";
- alert("Great work! Focus session complete.");
- }
- },1000);
-}
-function pauseTimer(){
- clearInterval(timer);timer=null;
- const el=document.getElementById("timerMessage");
- if(el)el.textContent="Timer paused.";
-}
-function resetTimer(){
- pauseTimer();seconds=1500;showTimer();
- const el=document.getElementById("timerMessage");
- if(el)el.textContent="Timer reset.";
-}
+tasks.unshift({
+id:Date.now().toString(),
+title,
+subject,
+priority:$("priority").value,
+deadline:$("deadline").value,
+completed:false
+});
 
-// Corrected 3D background
-try{
- const scene=new THREE.Scene();
- const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
- camera.position.z=8;
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- document.getElementById("space").appendChild(renderer.domElement);
- const planet=new THREE.Mesh(
- new THREE.SphereGeometry(2,48,48),
- new THREE.MeshStandardMaterial({color:0x6939bb,roughness:.5,metalness:.3})
- );
- planet.position.set(4,-2,-3);
- scene.add(planet);
- const ring=new THREE.Mesh(
- new THREE.TorusGeometry(2.6,.03,12,100),
- new THREE.MeshBasicMaterial({color:0xa86bff})
- );
- ring.position.copy(planet.position);
- ring.rotation.x=1.1;
- scene.add(ring);
- const light=new THREE.PointLight(0xffffff,2);
- light.position.set(4,5,5);
- scene.add(light);
- scene.add(new THREE.AmbientLight(0x8888ff,1));
- const positions=[];
- for(let i=0;i<900;i++)positions.push((Math.random()-.5)*100,(Math.random()-.5)*100,(Math.random()-.5)*100);
- const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
- const stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffffff,size:.07}));
- scene.add(stars);
- function animate(){
- requestAnimationFrame(animate);
- planet.rotation.y+=.002;
- ring.rotation.z+=.0015;
- stars.rotation.y+=.0001;
- renderer.render(scene,camera);
- }
- animate();
- window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
- });
-}catch(e){console.log("3D background unavailable",e)}
+$("taskForm").reset();
+$("priority").value="Medium";
+save();
+});
 
-if(profile)showHome();else registerForm();
+document.querySelectorAll("[data-filter]").forEach(button=>{
+button.addEventListener("click",()=>{
+currentFilter=button.dataset.filter;
+document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+});
+});
+
+render();
 </script>
 </body>
 </html>
